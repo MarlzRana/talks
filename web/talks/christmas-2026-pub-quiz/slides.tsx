@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import type { SlideModule } from '@/types'
-import ChallengeSlide from './components/ChallengeSlide'
+import BonusIntroSlide from './components/BonusIntroSlide'
 import DontThinkSlide from './components/DontThinkSlide'
 import GoodbyeSlide from './components/GoodbyeSlide'
 import JokerSlide from './components/JokerSlide'
@@ -12,8 +12,8 @@ import ScoreEntrySlide from './components/ScoreEntrySlide'
 import type { Section } from './components/ScoreEntrySlide'
 import TeamsSlide from './components/TeamsSlide'
 import TitleSlide from './components/TitleSlide'
-import { clues, dontThink, rounds, skittles } from './quiz'
-import type { Challenge, Round } from './quiz'
+import { dontThink, rounds } from './quiz'
+import type { Round } from './quiz'
 
 function slide(render: (props: { live: boolean; step: number }) => ReactNode, extra: Partial<SlideModule> = {}): SlideModule {
   return {
@@ -51,8 +51,6 @@ function roundSlides(id: string): SlideModule[] {
   ]
 }
 
-const challengeIntro = (challenge: Challenge) => slide(({ live }) => <ChallengeSlide challenge={challenge} live={live} />)
-
 export const slides: SlideModule[] = [
   slide(({ live }) => <TitleSlide live={live} />),
   slide(({ live }) => <TeamsSlide live={live} />),
@@ -60,18 +58,14 @@ export const slides: SlideModule[] = [
   ...roundSlides('geography'),
   ...roundSlides('culture'),
   ...roundSlides('science'),
-  challengeIntro(skittles),
-  ...scoring(skittles),
   ...roundSlides('london'),
-  challengeIntro(dontThink),
+  ...roundSlides('christmas'),
+  slide(({ live }) => <BonusIntroSlide live={live} />),
   ...dontThink.prompts.map(({ word }, i) =>
     slide(({ live, step }) => <DontThinkSlide index={i} revealed={step > 0} live={live} />, { substeps: 2, notes: `The hidden word is ${word}. Anyone who says it is out.` }),
   ),
-  ...scoring(dontThink),
-  ...roundSlides('christmas'),
-  challengeIntro(clues),
   // The podium comes next, so a leaderboard here would give away the winner
-  ...scoring(clues, { showBoard: false }),
+  ...scoring(dontThink, { showBoard: false }),
   slide(({ live, step }) => <PodiumSlide sections={sections} step={step} live={live} />, { substeps: 4, notes: 'Each press reveals a place: third, second, then the winners.' }),
   slide(({ live }) => <GoodbyeSlide live={live} />),
 ]

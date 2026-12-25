@@ -1,13 +1,10 @@
 import type { ComponentType } from 'react'
 import type { Cue } from '../lib/sound'
-import type { ChallengeSceneName, IntroSceneName } from '../quiz'
-import CluesScene from './CluesScene'
+import type { IntroSceneName } from '../quiz'
 import GlobeScene from './GlobeScene'
 import LabScene from './LabScene'
-import PinsScene from './PinsScene'
 import StageScene from './StageScene'
 import StreetScene from './StreetScene'
-import ThinkerScene from './ThinkerScene'
 import TreeScene from './TreeScene'
 
 export interface SceneProps {
@@ -33,10 +30,4 @@ export const introScenes: Record<IntroSceneName, ComponentType> = {
   lab: LabScene,
   street: StreetScene,
   tree: TreeScene,
-}
-
-export const challengeScenes: Record<ChallengeSceneName, ComponentType<{ revealed?: boolean }>> = {
-  thinker: ThinkerScene,
-  pins: PinsScene,
-  clues: CluesScene,
 }

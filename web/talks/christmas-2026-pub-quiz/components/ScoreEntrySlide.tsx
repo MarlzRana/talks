@@ -11,7 +11,7 @@ import styles from './quiz.module.css'
 export interface Section {
   id: string
   title: string
-  /** Omit for challenges, which can award any number of points */
+  /** Omit for the bonus round, which can award any number of points */
   max?: number
 }
 

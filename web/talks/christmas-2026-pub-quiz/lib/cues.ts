@@ -167,7 +167,7 @@ export const introCues: Record<IntroSceneName, Cue> = {
   },
 }
 
-export const challenge: Cue = (v) => {
+export const bonusRound: Cue = (v) => {
   ;[0, 3, 0, 5].forEach((d, i) => pluck(v, d, 0.25 + i * 0.16, 0.13))
   ;[5, 8, 10].forEach((d) => bell(v, d, 0.95, 0.09))
 }

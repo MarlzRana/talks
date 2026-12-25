@@ -124,24 +124,11 @@ export const rounds: Round[] = [
   },
 ]
 
-export type ChallengeSceneName = 'pins' | 'clues' | 'thinker'
-
-export interface Challenge {
-  id: string
-  title: string
-  tagline: string
-  scene: ChallengeSceneName
-}
-
-export const skittles: Challenge = { id: 'skittles', title: 'Skittles Challenge', tagline: 'Send up your steadiest hand', scene: 'pins' }
-export const clues: Challenge = { id: 'clues', title: 'Claus’s Clues', tagline: 'Follow the trail, solve the clues', scene: 'clues' }
-
-/** Name something in each category that isn't the hidden word */
+/** The bonus round: name something in each category that isn't the hidden word */
 export const dontThink = {
   id: 'dont-think',
   title: 'Don’t Think Like Me',
   tagline: 'Name one for each category. Say the hidden word and you’re out',
-  scene: 'thinker' as const,
   prompts: [
     { category: 'Pizza Topping', word: 'Pepperoni' },
     { category: 'Planet', word: 'Mars' },

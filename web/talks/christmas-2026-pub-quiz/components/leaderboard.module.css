@@ -36,7 +36,7 @@
   right: 0;
   height: calc(var(--lane) - 0.5cqw);
   display: grid;
-  grid-template-columns: 3cqw 21cqw 1fr 8cqw 6cqw;
+  grid-template-columns: 3cqw 21cqw 1fr 8cqw 8cqw;
   align-items: center;
   gap: 1cqw;
   padding: 0 2cqw;
