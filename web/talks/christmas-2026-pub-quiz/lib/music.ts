@@ -185,6 +185,14 @@ export function setMood(next: Mood) {
   }
 }
 
+/** Cuts the music dead, or brings it straight back, without losing its place. */
+export function holdMusic(held: boolean) {
+  if (!band) return
+  const { gain } = band.master
+  gain.cancelScheduledValues(band.ctx.currentTime)
+  gain.setTargetAtTime(held ? 0 : MUSIC_VOLUME, band.ctx.currentTime, 0.015)
+}
+
 /** Call while a quiz slide is showing. The music stops once the last one has gone. */
 export function joinStage(next: Mood) {
   stages++
