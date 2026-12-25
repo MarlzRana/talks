@@ -9,6 +9,7 @@ import WhatsMissing from '../components/WhatsMissing'
 import WhosHiding, { planTurns } from '../components/WhosHiding'
 import { addPlayer, editPlayer, emptyParty, leaders, nextAnimal, setWinners, update } from '../lib/party-store'
 import type { Party } from '../lib/party-store'
+import { MYSTERIES } from '../lib/mystery-sounds'
 import { slides } from '../slides'
 
 const partyOf = (...names: string[]) => names.reduce((p, n, i) => addPlayer(p, n, (['little', 'middle', 'big'] as const)[i % 3]!), emptyParty)
@@ -87,7 +88,7 @@ describe('games', () => {
   it('Guess the Sound only counts stars after the answer is shown', () => {
     render(<GuessSound live />)
     space()
-    for (let turn = 0; turn < 10; turn++) {
+    for (let turn = 0; turn < MYSTERIES.length; turn++) {
       fireEvent.click(screen.getByRole('button', { name: /^Ava/ }))
       space()
       if (turn < 3) fireEvent.click(screen.getByRole('button', { name: /^Cleo/ }))
