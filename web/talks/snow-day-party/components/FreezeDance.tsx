@@ -6,6 +6,9 @@ import { play } from '@talks/christmas-2026-pub-quiz/lib/sound'
 import * as cues from '../lib/cues'
 import { setWinners, update, useParty } from '../lib/party-store'
 import { useGameKey } from '../lib/useGameKey'
+import { useTracks } from '../lib/dance-music'
+import DancePlayer from './DancePlayer'
+import MusicPicker from './MusicPicker'
 import PlayerRow from './PlayerRow'
 import styles from './party.module.css'
 
@@ -18,6 +21,11 @@ export default function FreezeDance({ live }: { live: boolean }) {
   const [phase, setPhase] = useState<'ready' | 'dancing' | 'frozen'>('ready')
   const [round, setRound] = useState(0)
   const [out, setOut] = useState<string[]>([])
+  const tracks = useTracks()
+  const [picking, setPicking] = useState(false)
+  const [unavailable, setUnavailable] = useState(false)
+  const ownMusic = tracks.length > 0 && !unavailable
+  useEffect(() => setUnavailable(false), [tracks])
   const dancing = players.filter((p) => !out.includes(p.id))
   const winner = players.length > 1 && dancing.length === 1 ? dancing[0] : undefined
 
@@ -32,9 +40,9 @@ export default function FreezeDance({ live }: { live: boolean }) {
 
   useEffect(() => {
     if (!live) return
-    holdMusic(phase === 'frozen' && !winner)
+    holdMusic(ownMusic || (phase === 'frozen' && !winner))
     return () => holdMusic(false)
-  }, [live, phase, winner])
+  }, [live, phase, winner, ownMusic])
 
   useEffect(() => {
     if (!live || !winner) return
@@ -42,7 +50,7 @@ export default function FreezeDance({ live }: { live: boolean }) {
     update((p) => setWinners(p, 'freeze', [winner.id]))
   }, [live, winner?.id])
 
-  useGameKey(live && !winner && phase !== 'dancing', () => {
+  useGameKey(live && !picking && !winner && phase !== 'dancing', () => {
     if (phase === 'frozen') setRound((r) => r + 1)
     play(cues.letsGo)
     setPhase('dancing')
@@ -60,6 +68,12 @@ export default function FreezeDance({ live }: { live: boolean }) {
         <motion.h1 key={heading} initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 320, damping: 16 }}>{heading}</motion.h1>
         <p>{hint}</p>
       </div>
+      {live && ownMusic && <DancePlayer tracks={tracks} playing={phase === 'dancing' || !!winner} onUnavailable={() => setUnavailable(true)} />}
+      {phase === 'ready' && !picking && (
+        <button className={styles.pickMusic} onMouseDown={(e) => e.preventDefault()} onClick={() => setPicking(true)}>{tracks.length ? 'Change Music' : 'Use My Music'}</button>
+      )}
+      {unavailable && phase === 'ready' && <p className={styles.musicProblem} role="alert">Those links wouldn’t play here, so I’m using the party tune.</p>}
+      {picking && <MusicPicker onClose={() => setPicking(false)} />}
       <PlayerRow
         big
         players={players}

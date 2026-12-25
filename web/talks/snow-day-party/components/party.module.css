@@ -100,7 +100,7 @@
   display: grid;
   grid-template-columns: repeat(var(--count), var(--size));
   justify-content: center;
-  gap: 4cqw 5cqw;
+  gap: 4cqw var(--gap);
   width: 92cqw;
   transform: translateX(-50%);
 }
@@ -147,6 +147,76 @@
   background: color-mix(in srgb, var(--ice) 48%, transparent);
   pointer-events: none;
 }
+
+.video {
+  position: absolute;
+  z-index: 3;
+  right: 1.2cqw;
+  bottom: 1.4cqw;
+  width: max(16cqw, 200px);
+}
+
+/* YouTube asks for its player to stay visible and at least 200px each way */
+.video > div { height: max(13cqw, 200px); overflow: hidden; background: var(--night); border-radius: 1cqw; }
+.video iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+.video button,
+.pickMusic {
+  padding: 0.6cqw 1.4cqw;
+  font: 700 1.4cqw var(--font-display);
+  color: var(--cream);
+  background: var(--hill-near);
+  border: 0;
+  border-radius: 99px;
+  cursor: pointer;
+}
+
+.video button { display: block; margin: 0.6cqw auto 0; }
+.pickMusic { position: absolute; z-index: 3; top: 7cqw; right: 3cqw; }
+
+.musicProblem {
+  position: absolute;
+  z-index: 3;
+  top: 10.6cqw;
+  right: 3cqw;
+  width: 20cqw;
+  font-size: 1.2cqw;
+  text-align: right;
+}
+
+.picker {
+  position: absolute;
+  z-index: 4;
+  inset: 7cqw 16cqw 5cqw;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2cqw;
+  padding: 2.4cqw 3cqw;
+  font-family: var(--font-display);
+  background: var(--night);
+  border: 0.2cqw solid var(--hill-near);
+  border-radius: 2cqw;
+}
+
+.picker h2 { font-size: 3.6cqw; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.picker p { font-size: 1.5cqw; line-height: 1.45; color: var(--talk-ink-muted); }
+
+.picker textarea {
+  flex: 1;
+  padding: 1cqw 1.4cqw;
+  font: 500 1.5cqw/1.5 var(--font-text);
+  color: var(--cream);
+  background: var(--talk-paper);
+  border: 0;
+  border-radius: 1cqw;
+  resize: none;
+}
+
+.picker footer { display: flex; align-items: center; gap: 1cqw; font-size: 1.5cqw; }
+.picker footer span { flex: 1; color: var(--mint); }
+.picker button { padding: 0.9cqw 1.8cqw; font: 700 1.6cqw var(--font-display); color: var(--cream); background: var(--far, #35245f); border: 0; border-radius: 1cqw; cursor: pointer; }
+.picker .primary { color: var(--night); background: var(--amber); }
+.picker .primary:disabled { opacity: 0.4; cursor: default; }
 
 .hideout {
   position: absolute;

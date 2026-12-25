@@ -1,0 +1,104 @@
+import { useSyncExternalStore } from 'react'
+
+export interface Track {
+  kind: 'video' | 'playlist'
+  id: string
+}
+
+/** Finds every song or playlist in pasted text. Takes links from YouTube and YouTube Music. */
+export function parseLinks(text: string): Track[] {
+  const tracks = text.split(/\s+/).flatMap((word): Track[] => {
+    let url: URL
+    try {
+      url = new URL(word)
+    } catch {
+      return []
+    }
+    if (!/(^|\.)(youtube\.com|youtu\.be)$/.test(url.hostname)) return []
+    const video = url.searchParams.get('v') ?? url.pathname.match(/^\/(?:shorts\/|embed\/|live\/)([\w-]{11})/)?.[1] ?? (url.hostname === 'youtu.be' ? url.pathname.slice(1) : undefined)
+    // A shared song often drags an endless "radio" list along with it, so the song wins
+    if (video && /^[\w-]{11}$/.test(video)) return [{ kind: 'video', id: video }]
+    const list = url.searchParams.get('list')
+    return list && /^[\w-]+$/.test(list) ? [{ kind: 'playlist', id: list }] : []
+  })
+  return tracks.filter((t, i) => tracks.findIndex((o) => o.id === t.id) === i)
+}
+
+const KEY = 'party:snow-day:music'
+
+function load(): Track[] {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) ?? '[]')
+    return Array.isArray(saved) ? saved : []
+  } catch {
+    return []
+  }
+}
+
+let tracks = load()
+const listeners = new Set<() => void>()
+
+export function setTracks(next: Track[]) {
+  tracks = next
+  localStorage.setItem(KEY, JSON.stringify(tracks))
+  listeners.forEach((l) => l())
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener)
+  return () => {
+    listeners.delete(listener)
+  }
+}
+
+export const useTracks = () => useSyncExternalStore(subscribe, () => tracks)
+
+interface YouTubePlayer {
+  playVideo(): void
+  pauseVideo(): void
+  nextVideo(): void
+  loadVideoById(id: string): void
+  loadPlaylist(options: { listType: 'playlist'; list: string }): void
+  cueVideoById(id: string): void
+  cuePlaylist(options: { listType: 'playlist'; list: string }): void
+  getPlaylist(): string[] | null
+  getPlaylistIndex(): number
+  setVolume(volume: number): void
+  destroy(): void
+}
+
+interface YouTubeApi {
+  Player: new (element: HTMLElement, options: {
+    width: string
+    height: string
+    playerVars: Record<string, string | number>
+    events: { onReady(): void; onStateChange(e: { data: number }): void; onError(e: { data: number }): void }
+  }) => YouTubePlayer
+}
+
+declare global {
+  interface Window {
+    YT?: YouTubeApi
+    onYouTubeIframeAPIReady?: () => void
+  }
+}
+
+export type { YouTubePlayer }
+
+let api: Promise<YouTubeApi> | null = null
+
+/** Loads YouTube's player the first time it's needed, so the party makes no outside requests without it. */
+export function loadYouTube(): Promise<YouTubeApi> {
+  api ??= new Promise<YouTubeApi>((resolve, reject) => {
+    if (window.YT?.Player) return resolve(window.YT)
+    window.onYouTubeIframeAPIReady = () => resolve(window.YT!)
+    const script = document.createElement('script')
+    script.src = 'https://www.youtube.com/iframe_api'
+    script.onerror = () => {
+      api = null
+      reject(new Error('YouTube could not be reached'))
+    }
+    document.head.append(script)
+  })
+  return api
+}

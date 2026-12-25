@@ -18,7 +18,7 @@ export default function PlayerRow({ players, big = false, action, onTap, look }:
   const party = useParty()
   const columns = big && players.length > 5 ? Math.ceil(players.length / 2) : players.length
   return (
-    <ul className={styles.row} data-big={big} style={{ '--count': Math.max(columns, 3), '--size': players.length > 5 ? '11.6cqw' : '16cqw' } as React.CSSProperties}>
+    <ul className={styles.row} data-big={big} style={{ '--count': Math.max(columns, 3), '--size': players.length > 3 ? '11.6cqw' : '16cqw', '--gap': columns > 4 ? '1.6cqw' : '4.6cqw' } as React.CSSProperties}>
       {players.map((player, i) => {
         const { happy, faded, dancing, badge } = look(player)
         return (
