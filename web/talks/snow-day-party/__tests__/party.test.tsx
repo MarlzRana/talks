@@ -57,9 +57,9 @@ describe('games', () => {
     expect(stored().winners.hiding).toEqual([stored().players[1]!.id])
   })
 
-  it('What’s Missing counts stars over six rounds', () => {
+  it('What’s Missing counts stars over five rounds', () => {
     render(<WhatsMissing live />)
-    for (let round = 0; round < 6; round++) {
+    for (let round = 0; round < 5; round++) {
       space()
       act(() => { vi.advanceTimersByTime(2000) })
       space()

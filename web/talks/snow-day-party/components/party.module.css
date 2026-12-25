@@ -276,7 +276,7 @@
   list-style: none;
 }
 
-.shelf li { width: min(11.5cqw, calc(88cqw / var(--items) - 1.6cqw)); aspect-ratio: 1; }
+.shelf li { width: 13cqw; aspect-ratio: 1; }
 .shelf span { position: relative; display: block; }
 .shelf span[data-found='true'] { z-index: 1; }
 .shelf svg { display: block; width: 100%; }

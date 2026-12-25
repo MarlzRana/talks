@@ -9,8 +9,8 @@ import Item, { ITEMS } from './Item'
 import PlayerRow from './PlayerRow'
 import styles from './party.module.css'
 
-/** How many things are on the shelf each round. From the third round on, they also swap places. */
-const ROUNDS = [4, 5, 6, 7, 8, 9]
+/** How many things are on the shelf each round */
+const ROUNDS = [2, 3, 4, 5, 6]
 const DARK_SECONDS = 1.7
 
 function shuffle<T>(list: T[]): T[] {
@@ -38,12 +38,9 @@ export default function WhatsMissing({ live }: { live: boolean }) {
 
   useEffect(() => {
     if (!live || phase !== 'dark') return
-    const id = setTimeout(() => {
-      if (round >= 2) setShelf((s) => ({ ...s, items: shuffle(s.items) }))
-      setPhase('guess')
-    }, DARK_SECONDS * 1000)
+    const id = setTimeout(() => setPhase('guess'), DARK_SECONDS * 1000)
     return () => clearTimeout(id)
-  }, [live, phase, round])
+  }, [live, phase])
 
   useGameKey(live && phase !== 'done' && players.length > 0, () => {
     if (phase === 'look') {
@@ -80,12 +77,12 @@ export default function WhatsMissing({ live }: { live: boolean }) {
         <p>{players.length ? hint : 'Add some players first'}</p>
       </div>
       {phase !== 'done' && (
-        <ul className={styles.shelf} style={{ '--items': items.length } as React.CSSProperties}>
+        <ul className={styles.shelf}>
           {items.map((name, i) => {
             const gone = name === missing && (phase === 'guess' || phase === 'dark')
             return (
               // Keyed by round so new objects always drop in fresh
-              <motion.li key={`${round}-${name}`} layout={phase !== 'guess'} initial={{ y: '-60%', opacity: 0 }} animate={{ y: '0%', opacity: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 16, delay: phase === 'look' ? i * 0.07 : 0 }}>
+              <motion.li key={`${round}-${name}`} initial={{ y: '-60%', opacity: 0 }} animate={{ y: '0%', opacity: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 16, delay: phase === 'look' ? i * 0.07 : 0 }}>
                 <AnimatePresence>
                   {!gone && (
                     <motion.span data-found={phase === 'answer' && name === missing} initial={phase === 'answer' ? { scale: 0, rotate: -200 } : false} animate={{ scale: phase === 'answer' && name === missing ? 1.25 : 1, rotate: 0 }} exit={{ scale: 0, transition: { duration: 0.1, delay: 0.7 } }} transition={{ type: 'spring', stiffness: 200, damping: 11 }}>
