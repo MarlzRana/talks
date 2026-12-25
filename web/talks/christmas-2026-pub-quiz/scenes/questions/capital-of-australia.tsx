@@ -48,12 +48,16 @@ const ENTER = 1.1
 const BEAT = 3.2
 const HOP = 1
 
-const CONFETTI = Array.from({ length: 30 }, (_, i) => ({
-  vx: ((i * 137) % 29) * 26 - 364,
-  vy: -260 - ((i * 71) % 17) * 24,
-  spin: ((i * 53) % 11) * 70 - 350,
-  fill: ['#ffb443', '#f0587c', '#4cc9b0', '#8fa8ff', '#fff4df'][i % 5],
-}))
+const CONFETTI = Array.from({ length: 30 }, (_, i) => {
+  const angle = (((i * 0.618) % 1) - 0.5) * 2.6 - Math.PI / 2
+  const speed = 260 + ((i * 0.414) % 1) * 340
+  return {
+    vx: Math.cos(angle) * speed,
+    vy: Math.sin(angle) * speed,
+    spin: ((i * 53) % 11) * 70 - 350,
+    fill: ['#ffb443', '#f0587c', '#4cc9b0', '#8fa8ff', '#fff4df'][i % 5],
+  }
+})
 
 const SPARKS = [[470, 445, 1], [712, 425, 0.75], [500, 610, 0.6], [690, 640, 0.7]] as const
 
@@ -125,7 +129,7 @@ export default function CapitalOfAustraliaScene({ phase }: SceneProps) {
         pose.squash = 0.07 * (1 - happy) ** 4
       }
       tilt = t < 0.95 ? 9 : since > 0 ? -10 + Math.sin(t * 3.4) * 4 : 0
-      peek = back(span(t, 0.45, 0.75))
+      peek = back(span(t, 0.45, 0.75)) * 1.4
     } else if (t < ENTER) {
       pose = hops(span(t, 0.1, ENTER), -420, STOPS[0]!.x, 3, 70, STOPS[0]!.face)
     } else {

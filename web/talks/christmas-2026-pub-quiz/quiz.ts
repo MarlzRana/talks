@@ -94,7 +94,7 @@ export const rounds: Round[] = [
       { id: 'stamford-bridge', q: 'Which football club plays at Stamford Bridge?', options: ['Fulham', 'Arsenal', 'West Ham', 'Chelsea'], answer: 'Chelsea', seconds: 20, fact: 'Fulham’s ground, Craven Cottage, is less than two miles away.' },
       { id: 'great-fire', q: 'In what year was the Great Fire of London?', options: ['1066', '1605', '1666', '1766'], answer: '1666', seconds: 25, fact: 'It started in a bakery on Pudding Lane.' },
       { id: 'lifting-bridge', q: 'Which London bridge lifts to let tall ships through?', answer: 'Tower Bridge', seconds: 20, fact: 'It’s often mistaken for London Bridge.' },
-      { id: 'st-pauls', q: 'Who designed St Paul’s Cathedral?', options: ['Sir Christopher Wren', 'Inigo Jones', 'Norman Foster', 'John Nash'], answer: 'Sir Christopher Wren', seconds: 30, fact: 'He’s buried there too.' },
+      { id: 'st-pauls', q: 'Who designed St Paul’s Cathedral?', options: ['Christopher Wren', 'Inigo Jones', 'Norman Foster', 'John Nash'], answer: 'Christopher Wren', seconds: 30, fact: 'He’s buried there too.' },
       { id: 'tower-birds', q: 'Which birds are said to protect the Tower of London?', options: ['Crows', 'Ravens', 'Swans', 'Magpies'], answer: 'Ravens', seconds: 25, fact: 'Legend says the kingdom falls if they leave.' },
       { id: 'baker-street', q: 'Which fictional detective lived at 221B Baker Street?', answer: 'Sherlock Holmes', seconds: 20, fact: 'The address didn’t exist when the stories were written.' },
       { id: 'monopoly-stations', q: 'Name the four stations on a UK Monopoly board.', answer: ['King’s Cross', 'Marylebone', 'Fenchurch Street', 'Liverpool Street'], seconds: 50, fact: 'All four are real London stations.' },
