@@ -34,7 +34,7 @@ export const ANIMALS = {
 
 export type AnimalName = keyof typeof ANIMALS
 
-export const PLAYER_ANIMALS: AnimalName[] = ['fox', 'penguin', 'owl', 'bear', 'rabbit', 'hedgehog', 'reindeer', 'robin', 'panda', 'cat']
+export const PLAYER_ANIMALS = Object.keys(ANIMALS) as AnimalName[]
 
 /** Who hides for each age group, easiest first */
 export const HIDERS = {

@@ -23,10 +23,11 @@ export const MAX_PLAYERS = 10
 const KEY = 'party:snow-day'
 export const emptyParty: Party = { players: [], winners: {} }
 
-export function addPlayer(party: Party, name: string, level: Level): Party {
+/** Without an animal, gives them the first one nobody has. */
+export function addPlayer(party: Party, name: string, level: Level, chosen?: AnimalName): Party {
   const trimmed = name.trim()
   if (!trimmed || party.players.length >= MAX_PLAYERS) return party
-  const animal = PLAYER_ANIMALS.find((a) => !party.players.some((p) => p.animal === a)) ?? PLAYER_ANIMALS[0]!
+  const animal = chosen ?? PLAYER_ANIMALS.find((a) => !party.players.some((p) => p.animal === a)) ?? PLAYER_ANIMALS[0]!
   return { ...party, players: [...party.players, { id: crypto.randomUUID(), name: trimmed, level, animal, resting: false }] }
 }
 
@@ -36,15 +37,6 @@ export const editPlayer = (party: Party, id: string, change: Partial<Player>): P
   ...party,
   players: party.players.map((p) => (p.id === id ? { ...p, ...change } : p)),
 })
-
-/** Moves on to the next animal nobody else has. */
-export function nextAnimal(party: Party, id: string): Party {
-  const player = party.players.find((p) => p.id === id)
-  if (!player) return party
-  const start = PLAYER_ANIMALS.indexOf(player.animal)
-  const free = PLAYER_ANIMALS.map((_, i) => PLAYER_ANIMALS[(start + 1 + i) % PLAYER_ANIMALS.length]!).find((a) => !party.players.some((p) => p.animal === a))
-  return free ? editPlayer(party, id, { animal: free }) : party
-}
 
 export const setWinners = (party: Party, game: GameId, ids: string[]): Party => ({ ...party, winners: { ...party.winners, [game]: ids } })
 

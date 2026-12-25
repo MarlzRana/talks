@@ -27,7 +27,7 @@ const prize = (game: GameId) =>
 
 export const slides: SlideModule[] = [
   slide(({ live }) => <TitleSlide live={live} />),
-  slide(({ live }) => <SetupSlide live={live} />, { notes: 'Tap an animal to change it. Use Sit Out for anyone who wanders off, and Join In when they come back.' }),
+  slide(({ live }) => <SetupSlide live={live} />, { notes: 'Each child picks their own animal. Tap it later to change it. Use Sit Out for anyone who wanders off, and Join In when they come back.' }),
   slide(({ live }) => <GameIntro live={live} title="Freeze Dance" tagline="Dance until the music stops, then don’t move a muscle!" cast={['penguin', 'bear', 'rabbit']} />),
   slide(({ live }) => <FreezeDance live={live} />, { notes: 'The music stops by itself at a surprise moment. Tap wobblers to make them judges. Press ↑ to skip.' }),
   prize('freeze'),

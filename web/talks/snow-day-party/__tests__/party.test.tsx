@@ -1,13 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import FreezeDance from '../components/FreezeDance'
 import GuessSound from '../components/GuessSound'
 import MoveLike from '../components/MoveLike'
 import PrizeSlide from '../components/PrizeSlide'
+import SetupSlide from '../components/SetupSlide'
 import SnowmanSays, { isTrick } from '../components/SnowmanSays'
 import WhatsMissing from '../components/WhatsMissing'
 import WhosHiding, { planTurns } from '../components/WhosHiding'
-import { addPlayer, editPlayer, emptyParty, leaders, nextAnimal, setWinners, update } from '../lib/party-store'
+import { addPlayer, editPlayer, emptyParty, leaders, setWinners, update } from '../lib/party-store'
 import type { Party } from '../lib/party-store'
 import { MYSTERIES } from '../lib/mystery-sounds'
 import { slides } from '../slides'
@@ -25,11 +26,23 @@ afterEach(() => {
 })
 
 describe('party store', () => {
-  it('gives everyone a different animal, and only swaps to a free one', () => {
-    const party = partyOf('A', 'B', 'C')
-    expect(new Set(party.players.map((p) => p.animal)).size).toBe(3)
-    const swapped = nextAnimal(party, party.players[0]!.id)
-    expect(new Set(swapped.players.map((p) => p.animal)).size).toBe(3)
+  it('lets each child pick an animal nobody else has, and change it later', () => {
+    update(() => emptyParty)
+    render(<SetupSlide live />)
+    const add = (name: string, animal: string) => {
+      fireEvent.change(screen.getByLabelText('Name'), { target: { value: name } })
+      fireEvent.click(screen.getByRole('button', { name: 'Add' }))
+      fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: new RegExp(`${animal}$`) }))
+    }
+    add('Ava', 'Lion')
+    add('Ben', 'Raccoon')
+    expect(stored().players.map((p) => p.animal)).toEqual(['lion', 'raccoon'])
+
+    fireEvent.click(screen.getByRole('button', { name: 'Change Ben’s animal' }))
+    const picker = within(screen.getByRole('dialog'))
+    expect(picker.getByRole('button', { name: /Ava$/ })).toBeDisabled()
+    fireEvent.click(picker.getByRole('button', { name: /Frog$/ }))
+    expect(stored().players.map((p) => p.animal)).toEqual(['lion', 'frog'])
   })
 
   it('shares the win on a tie, and has no winner if nobody scored', () => {

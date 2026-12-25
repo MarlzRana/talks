@@ -3,6 +3,8 @@ import type { AnimalLook, AnimalName } from '../animals'
 
 const INK = '#1d1238'
 const PINK = '#f7a1b5'
+/** Black fur, light enough to show up against the night sky */
+const BLACK_FUR = '#51487a'
 
 function Behind({ look }: { look: AnimalLook }) {
   if (look.extra === 'mane') return <path d="M100,-4 L122,14 L150,8 L158,36 L184,48 L178,76 L194,100 L174,122 L172,150 L142,152 L122,174 L100,160 L78,174 L58,152 L28,150 L26,122 L6,100 L22,76 L16,48 L42,36 L50,8 L78,14Z" fill="#c9702c" transform="translate(-12 -11) scale(1.12)" />
@@ -13,8 +15,8 @@ function Behind({ look }: { look: AnimalLook }) {
 }
 
 function Ears({ look }: { look: AnimalLook }) {
-  const dark = look.extra === 'eyepatch' ? INK : look.fur
-  const inner = look.extra === 'eyepatch' ? '#463a68' : PINK
+  const dark = look.extra === 'eyepatch' ? BLACK_FUR : look.fur
+  const inner = look.extra === 'eyepatch' ? '#7a70a8' : PINK
   const pair = (left: React.ReactNode) => <>{left}<g transform="translate(200 0) scale(-1 1)">{left}</g></>
   switch (look.ears) {
     case 'round': return pair(<><circle cx="46" cy="42" r="23" fill={dark} stroke={INK} strokeWidth="4" /><circle cx="46" cy="42" r="11" fill={inner} /></>)
@@ -55,9 +57,9 @@ export default function Animal({ name, happy = false, className }: AnimalProps) 
   return (
     <svg className={className} viewBox="0 0 200 250" overflow="visible" role="img" aria-label={look.label}>
       <Behind look={look} />
-      <path d="M44,246 C38,176 66,150 100,150 C134,150 162,176 156,246Z" fill={look.extra === 'eyepatch' ? INK : look.fur} stroke={INK} strokeWidth="4" />
+      <path d="M44,246 C38,176 66,150 100,150 C134,150 162,176 156,246Z" fill={look.extra === 'eyepatch' ? BLACK_FUR : look.fur} stroke={INK} strokeWidth="4" />
       <path d="M68,246 C64,196 80,176 100,176 C120,176 136,196 132,246Z" fill={look.patch} />
-      <path d={bird ? 'M50,180 C26,186 22,212 30,226 C42,222 52,208 56,196Z M150,180 C174,186 178,212 170,226 C158,222 148,208 144,196Z' : 'M56,176 C34,180 26,198 34,206 C44,212 54,202 62,192Z M144,176 C166,180 174,198 166,206 C156,212 146,202 138,192Z'} fill={look.extra === 'eyepatch' ? INK : look.shade} stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+      <path d={bird ? 'M50,180 C26,186 22,212 30,226 C42,222 52,208 56,196Z M150,180 C174,186 178,212 170,226 C158,222 148,208 144,196Z' : 'M56,176 C34,180 26,198 34,206 C44,212 54,202 62,192Z M144,176 C166,180 174,198 166,206 C156,212 146,202 138,192Z'} fill={look.extra === 'eyepatch' ? BLACK_FUR : look.shade} stroke={INK} strokeWidth="4" strokeLinejoin="round" />
       <Ears look={look} />
       <path d="M100,22 C152,22 178,54 176,92 C174,136 142,160 100,160 C58,160 26,136 24,92 C22,54 48,22 100,22Z" fill={look.fur} stroke={INK} strokeWidth="4" />
       {name === 'fox' && <path d="M27,96 C48,84 78,96 100,124 C122,96 152,84 173,96 C170,136 140,157 100,157 C60,157 30,136 27,96Z" fill={look.patch} />}

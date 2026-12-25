@@ -458,6 +458,41 @@
 .setup .primary { padding: 0 3cqw; font-size: 2cqw; font-weight: 800; color: var(--night); background: var(--amber); border-radius: 1.2cqw; }
 .setup .primary:disabled { opacity: 0.4; cursor: default; }
 
+.zoo {
+  position: absolute;
+  z-index: 4;
+  inset: 6cqw 4cqw 1.6cqw;
+  display: flex;
+  flex-direction: column;
+  padding: 1.8cqw 2.4cqw 1cqw;
+  font-family: var(--font-display);
+  background: var(--night);
+  border: 0.2cqw solid var(--hill-near);
+  border-radius: 2cqw;
+}
+
+.zoo header { display: flex; align-items: center; justify-content: space-between; }
+.zoo h2 { font-size: 3.6cqw; font-weight: 800; line-height: 1; letter-spacing: -0.035em; }
+.zoo header button { padding: 0.6cqw 1.4cqw; font: 600 1.4cqw var(--font-display); color: var(--talk-ink-muted); background: none; border: 0; cursor: pointer; }
+.zoo ul { flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); align-content: space-evenly; gap: 0.6cqw 1cqw; list-style: none; }
+
+.zoo li button {
+  width: 100%;
+  padding: 1.6cqw 0 0.2cqw;
+  font: 700 1.5cqw var(--font-display);
+  color: var(--cream);
+  background: none;
+  border: 0;
+  border-radius: 1.4cqw;
+  cursor: pointer;
+}
+
+.zoo li button svg { display: block; height: 8.4cqw; margin: 0 auto; transition: transform 0.2s var(--ease-out); }
+.zoo li button:enabled:hover svg { transform: translateY(-0.5cqw) scale(1.08); }
+.zoo li button[aria-pressed='true'] { color: var(--night); background: var(--mint); }
+.zoo li button:disabled { opacity: 0.3; cursor: default; }
+.zoo button:focus-visible { outline: 0.25cqw solid var(--amber); }
+
 .cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.2cqw; list-style: none; }
 
 .cards li {

@@ -3,9 +3,10 @@ import type { KeyboardEvent } from 'react'
 import Stage from '@talks/christmas-2026-pub-quiz/components/Stage'
 import { play } from '@talks/christmas-2026-pub-quiz/lib/sound'
 import * as cues from '../lib/cues'
-import { MAX_PLAYERS, addPlayer, editPlayer, emptyParty, nextAnimal, removePlayer, update, useParty } from '../lib/party-store'
+import { MAX_PLAYERS, addPlayer, editPlayer, emptyParty, removePlayer, update, useParty } from '../lib/party-store'
 import type { Level } from '../lib/party-store'
 import Animal from './Animal'
+import AnimalPicker from './AnimalPicker'
 import styles from './party.module.css'
 
 const LEVELS: { id: Level; label: string; hint: string }[] = [
@@ -23,6 +24,9 @@ export default function SetupSlide({ live }: { live: boolean }) {
   const [name, setName] = useState('')
   const [level, setLevel] = useState<Level>('middle')
   const [confirming, setConfirming] = useState(false)
+  /** Who is choosing: a player's id, or 'new' for the name just typed */
+  const [choosing, setChoosing] = useState<string | null>(null)
+  const chooser = players.find((p) => p.id === choosing)
   const full = players.length >= MAX_PLAYERS
 
   return (
@@ -32,9 +36,7 @@ export default function SetupSlide({ live }: { live: boolean }) {
         <form
           onSubmit={(e) => {
             e.preventDefault()
-            if (name.trim()) play(cues.boing)
-            update((p) => addPlayer(p, name, level))
-            setName('')
+            if (name.trim() && !full) setChoosing('new')
           }}
         >
           <input value={name} maxLength={12} disabled={full} placeholder={full ? 'The party is full!' : 'Name'} aria-label="Name" onPointerDown={(e) => e.stopPropagation()} onChange={(e) => setName(e.target.value)} />
@@ -50,7 +52,7 @@ export default function SetupSlide({ live }: { live: boolean }) {
         <ul className={styles.cards}>
           {players.map((player) => (
             <li key={player.id} data-resting={player.resting}>
-              <button className={styles.swap} aria-label={`Change ${player.name}’s animal`} onClick={() => { play(cues.boing); update((p) => nextAnimal(p, player.id)) }}>
+              <button className={styles.swap} aria-label={`Change ${player.name}’s animal`} onClick={() => setChoosing(player.id)}>
                 <Animal name={player.animal} happy={!player.resting} />
               </button>
               <b>{player.name}</b>
@@ -68,6 +70,23 @@ export default function SetupSlide({ live }: { live: boolean }) {
           </button>
         )}
       </div>
+      {(chooser || choosing === 'new') && (
+        <AnimalPicker
+          name={chooser?.name ?? name.trim()}
+          current={chooser?.animal}
+          others={players.filter((p) => p !== chooser)}
+          onClose={() => setChoosing(null)}
+          onPick={(animal) => {
+            play(cues.tada)
+            if (chooser) update((p) => editPlayer(p, chooser.id, { animal }))
+            else {
+              update((p) => addPlayer(p, name, level, animal))
+              setName('')
+            }
+            setChoosing(null)
+          }}
+        />
+      )}
     </Stage>
   )
 }
