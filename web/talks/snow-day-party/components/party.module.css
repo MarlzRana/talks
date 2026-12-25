@@ -218,6 +218,86 @@
 .picker .primary { color: var(--night); background: var(--amber); }
 .picker .primary:disabled { opacity: 0.4; cursor: default; }
 
+.star {
+  position: absolute;
+  top: 17cqw;
+  left: 0;
+  right: 0;
+  height: 19cqw;
+  display: grid;
+  place-items: center;
+}
+
+.star span { display: block; transform-origin: 50% 100%; }
+.star svg { display: block; height: 19cqw; }
+.star [data-move='waddle'] { animation: waddle 0.7s ease-in-out infinite alternate; }
+.star [data-move='hop'] { animation: hop 0.75s ease-in-out infinite; }
+.star [data-move='stomp'] { animation: stomp 0.9s ease-in infinite; }
+.star [data-move='flap'] { animation: flap 0.28s ease-in-out infinite alternate; }
+.star [data-move='sneak'] { animation: sneak 2.6s ease-in-out infinite alternate; }
+.star [data-move='wriggle'] { animation: wriggle 1s ease-in-out infinite alternate; }
+.star [data-move='rattle'] { animation: rattle 0.16s linear 12 alternate; }
+
+.again {
+  position: absolute;
+  z-index: 3;
+  right: 6cqw;
+  top: 24cqw;
+  padding: 1.2cqw 2.2cqw;
+  font: 800 2cqw var(--font-display);
+  color: var(--night);
+  background: var(--amber);
+  border: 0;
+  border-radius: 1.4cqw;
+  cursor: pointer;
+}
+
+.heading[data-compact='true'] h1 { font-size: 4.4cqw; }
+
+.says {
+  position: absolute;
+  top: 16cqw;
+  left: 10cqw;
+  right: 8cqw;
+  height: 19.5cqw;
+  display: flex;
+  align-items: center;
+  gap: 5cqw;
+  font-family: var(--font-display);
+}
+
+.says svg { flex: none; height: 19cqw; }
+.wave { transform-box: fill-box; transform-origin: 0 100%; animation: waddle 0.6s ease-in-out infinite alternate; }
+
+.says p {
+  position: relative;
+  flex: 1;
+  padding: 2.2cqw 3cqw;
+  font-size: 5cqw;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  color: var(--night);
+  background: var(--cream);
+  border-radius: 2.4cqw;
+  transform-origin: 0 50%;
+}
+
+.says p::before {
+  content: '';
+  position: absolute;
+  left: -2.4cqw;
+  top: 50%;
+  border: solid transparent;
+  border-width: 1.3cqw 2.6cqw 1.3cqw 0;
+  border-right-color: var(--cream);
+  transform: translateY(-50%);
+}
+
+.says p[data-trick='true'] { color: #c22f56; font-size: 4.2cqw; }
+.says small { display: block; font-size: 2.6cqw; letter-spacing: -0.02em; color: #2b7d6c; }
+
 .hideout {
   position: absolute;
   left: 38cqw;
@@ -399,6 +479,13 @@
 
 .setup button:focus-visible, .setup input:focus-visible, .player:focus-visible, .gotIt:focus-visible { outline: 0.25cqw solid var(--amber); outline-offset: 0.2cqw; }
 
+@keyframes waddle { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
+@keyframes hop { 0%, 100% { transform: scale(1.08, 0.86); } 45% { transform: translateY(-24%) scale(0.94, 1.08); } }
+@keyframes stomp { 0%, 100% { transform: scale(1.1, 0.88); } 25% { transform: rotate(-8deg) translateY(-7%); } 50% { transform: scale(1.1, 0.88); } 75% { transform: rotate(8deg) translateY(-7%); } }
+@keyframes flap { from { transform: translateY(0) scaleX(0.92); } to { transform: translateY(-9%) scaleX(1.12); } }
+@keyframes sneak { 0% { transform: translateX(-16cqw) scaleY(0.82); } 50% { transform: translateX(0) scaleY(0.95); } 100% { transform: translateX(16cqw) scaleY(0.82); } }
+@keyframes wriggle { from { transform: translateX(-7cqw) rotate(-20deg) scaleY(0.86); } to { transform: translateX(7cqw) rotate(20deg) scaleY(0.86); } }
+@keyframes rattle { from { transform: rotate(-3deg) translateX(-2%); } to { transform: rotate(3deg) translateX(2%); } }
 @keyframes dance0 { from { transform: rotate(-9deg) translateY(0); } 50% { transform: translateY(-9%) scale(0.97, 1.04); } to { transform: rotate(9deg) translateY(0); } }
 @keyframes dance1 { from { transform: scale(1.07, 0.9); } to { transform: translateY(-13%) scale(0.95, 1.08); } }
 @keyframes dance2 { from { transform: translateX(-9%) rotate(5deg); } to { transform: translateX(9%) rotate(-5deg); } }
@@ -408,6 +495,6 @@
 @keyframes blinkEyes { 0%, 82%, 100% { transform: scaleY(1); } 91% { transform: scaleY(0.1); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .wiggle, .light, .halo, .dark i { animation: none !important; }
+  .wiggle, .light, .halo, .dark i, .wave, .star span { animation: none !important; }
   .rain { display: none; }
 }

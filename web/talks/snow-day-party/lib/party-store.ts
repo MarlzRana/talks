@@ -3,7 +3,7 @@ import { PLAYER_ANIMALS } from '../animals'
 import type { AnimalName } from '../animals'
 
 export type Level = 'little' | 'middle' | 'big'
-export type GameId = 'freeze' | 'hiding' | 'missing'
+export type GameId = 'freeze' | 'hiding' | 'move' | 'missing' | 'sound' | 'says'
 
 export interface Player {
   id: string

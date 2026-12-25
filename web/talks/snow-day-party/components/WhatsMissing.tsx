@@ -5,6 +5,7 @@ import { play } from '@talks/christmas-2026-pub-quiz/lib/sound'
 import * as cues from '../lib/cues'
 import { leaders, setWinners, update, useParty } from '../lib/party-store'
 import { useGameKey } from '../lib/useGameKey'
+import { winText } from '../lib/words'
 import Item, { ITEMS } from './Item'
 import PlayerRow from './PlayerRow'
 import styles from './party.module.css'
@@ -66,8 +67,7 @@ export default function WhatsMissing({ live }: { live: boolean }) {
     }
   })
 
-  const names = players.filter((p) => winners.includes(p.id)).map((p) => p.name)
-  const heading = { look: 'Look Carefully…', dark: 'Lights Out!', guess: 'What’s Missing?', answer: `It Was the ${missing}!`, done: names.length ? `${names.join(' and ')} ${names.length > 1 ? 'Win' : 'Wins'}!` : 'Well Played, Everyone!' }[phase]
+  const heading = { look: 'Look Carefully…', dark: 'Lights Out!', guess: 'What’s Missing?', answer: `It Was the ${missing}!`, done: winText(players, winners) }[phase]
   const hint = { look: 'Press space when everyone is ready', dark: 'No peeking!', guess: 'Whisper your answer, then press space', answer: 'Tap everyone who got it right, then press space', done: 'Press space for the prize' }[phase]
 
   return (

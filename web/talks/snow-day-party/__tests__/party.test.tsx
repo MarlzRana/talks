@@ -1,7 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import FreezeDance from '../components/FreezeDance'
+import GuessSound from '../components/GuessSound'
+import MoveLike from '../components/MoveLike'
 import PrizeSlide from '../components/PrizeSlide'
+import SnowmanSays, { isTrick } from '../components/SnowmanSays'
 import WhatsMissing from '../components/WhatsMissing'
 import WhosHiding, { planTurns } from '../components/WhosHiding'
 import { addPlayer, editPlayer, emptyParty, leaders, nextAnimal, setWinners, update } from '../lib/party-store'
@@ -69,6 +72,42 @@ describe('games', () => {
       space()
     }
     expect(screen.getByText('Cleo Wins!')).toBeInTheDocument()
+  })
+
+  it('Move Like a… gives the prize to the most stars', () => {
+    render(<MoveLike live />)
+    space()
+    for (let turn = 0; turn < 8; turn++) {
+      fireEvent.click(screen.getByRole('button', { name: turn % 3 ? /^Ben/ : /^Ava/ }))
+      space()
+    }
+    expect(screen.getByText('Ben Wins!')).toBeInTheDocument()
+  })
+
+  it('Guess the Sound only counts stars after the answer is shown', () => {
+    render(<GuessSound live />)
+    space()
+    for (let turn = 0; turn < 10; turn++) {
+      fireEvent.click(screen.getByRole('button', { name: /^Ava/ }))
+      space()
+      if (turn < 3) fireEvent.click(screen.getByRole('button', { name: /^Cleo/ }))
+      space()
+    }
+    expect(screen.getByText('Cleo Wins!')).toBeInTheDocument()
+  })
+
+  it('Snowman Says starts fair, never repeats itself three times, and crowns the last one in', () => {
+    const history: boolean[] = []
+    for (let i = 0; i < 40; i++) history.push(isTrick(i, history, Math.random()))
+    expect(history.slice(0, 2)).toEqual([false, false])
+    expect(history.some((t, i) => i > 1 && t === history[i - 1] && t === history[i - 2])).toBe(false)
+
+    render(<SnowmanSays live />)
+    space()
+    fireEvent.click(screen.getByRole('button', { name: /^Ava/ }))
+    space()
+    fireEvent.click(screen.getByRole('button', { name: /^Cleo/ }))
+    expect(screen.getByText('Ben Wins!')).toBeInTheDocument()
   })
 
   it('gives one candy cane, settling a tie first', () => {

@@ -8,6 +8,7 @@ import * as cues from '../lib/cues'
 import { leaders, setWinners, update, useParty } from '../lib/party-store'
 import type { Player } from '../lib/party-store'
 import { useGameKey } from '../lib/useGameKey'
+import { winText } from '../lib/words'
 import Animal from './Animal'
 import PlayerRow from './PlayerRow'
 import styles from './party.module.css'
@@ -77,8 +78,7 @@ export default function WhosHiding({ live }: { live: boolean }) {
     } else play(cues.peek(next * 2))
   })
 
-  const names = players.filter((p) => winners.includes(p.id)).map((p) => p.name)
-  const heading = finished ? `${names.join(' and ')} ${names.length > 1 ? 'Win' : 'Wins'}!` : !current ? 'Who’s Hiding?' : revealed ? `It’s a ${ANIMALS[current.hider].label}!` : `${current.player.name}, Who’s Hiding?`
+  const heading = finished ? winText(players, winners) : !current ? 'Who’s Hiding?' : revealed ? `It’s a ${ANIMALS[current.hider].label}!` : `${current.player.name}, Who’s Hiding?`
 
   return (
     <Stage live={live} mood={current ? 'thinking' : 'lobby'}>
