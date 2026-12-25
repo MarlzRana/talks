@@ -24,6 +24,21 @@ export function parseLinks(text: string): Track[] {
   return tracks.filter((t, i) => tracks.findIndex((o) => o.id === t.id) === i)
 }
 
+/** YouTube's list never names more than this many songs, so a full one may be cut short. */
+const LIST_LIMIT = 15
+
+/** Looks up a playlist's songs. Playlists often can't be embedded even when every song in them can. */
+export async function songsIn(playlist: string): Promise<{ songs: Track[]; complete: boolean }> {
+  try {
+    const response = await fetch(`/youtube-playlist/${playlist}`)
+    const feed = new DOMParser().parseFromString(response.ok ? await response.text() : '<none/>', 'text/xml')
+    const ids = [...feed.getElementsByTagName('yt:videoId')].map((el) => el.textContent ?? '')
+    return { songs: ids.map((id) => ({ kind: 'video', id })), complete: ids.length > 0 && ids.length < LIST_LIMIT }
+  } catch {
+    return { songs: [], complete: false }
+  }
+}
+
 const KEY = 'party:snow-day:music'
 
 function load(): Track[] {

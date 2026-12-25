@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import FreezeDance from '../components/FreezeDance'
-import { parseLinks, setTracks } from '../lib/dance-music'
+import { parseLinks, setTracks, songsIn } from '../lib/dance-music'
 import { addPlayer, emptyParty, update } from '../lib/party-store'
 
 const A = 'aaaaaaaaaaa'
@@ -28,15 +28,17 @@ beforeEach(() => {
   setTracks([{ kind: 'video', id: A }, { kind: 'video', id: B }])
 })
 afterEach(() => {
+  vi.unstubAllGlobals()
   setTracks([])
   vi.useRealTimers()
 })
 
+const settle = () => act(async () => { for (let i = 0; i < 12; i++) await Promise.resolve() })
 const space = () => act(() => { fireEvent.keyDown(window, { key: ' ' }) })
 
 it('plays while dancing, pauses on the freeze, and skips songs that refuse to play', async () => {
   render(<FreezeDance live />)
-  await act(async () => { await Promise.resolve() })
+  await settle()
   act(() => events.onReady())
   expect(player.cueVideoById).toHaveBeenCalledWith(A)
   space()
@@ -51,8 +53,34 @@ it('plays while dancing, pauses on the freeze, and skips songs that refuse to pl
 
 it('goes back to the party tune if nothing will play', async () => {
   render(<FreezeDance live />)
-  await act(async () => { await Promise.resolve() })
+  await settle()
   act(() => events.onReady())
-  act(() => { for (let i = 0; i < 7; i++) events.onError({ data: 150 }) })
+  for (let i = 0; i < 4; i++) {
+    act(() => events.onError({ data: 150 }))
+    await settle()
+  }
   expect(screen.getByRole('alert')).toBeInTheDocument()
+})
+
+const feed = (...ids: string[]) => `<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015">${ids.map((id) => `<entry><yt:videoId>${id}</yt:videoId></entry>`).join('')}</feed>`
+
+it('plays a playlist song by song, as the playlist itself may not be embeddable', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => new Response(feed(B, A))))
+  expect(await songsIn('PLx')).toEqual({ songs: [{ kind: 'video', id: B }, { kind: 'video', id: A }], complete: true })
+  setTracks([{ kind: 'playlist', id: 'PLx' }])
+  render(<FreezeDance live />)
+  await settle()
+  act(() => events.onReady())
+  expect(player.cueVideoById).toHaveBeenCalledWith(B)
+  expect(player.cuePlaylist).not.toHaveBeenCalled()
+})
+
+it('moves on when a song silently fails to start', async () => {
+  render(<FreezeDance live />)
+  await settle()
+  act(() => events.onReady())
+  space()
+  act(() => { vi.advanceTimersByTime(6100) })
+  await settle()
+  expect(player.loadVideoById).toHaveBeenCalledWith(B)
 })

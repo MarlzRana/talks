@@ -2,6 +2,15 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 
+// YouTube's public list of the songs in a playlist, which browsers can't read directly
+const proxy = {
+  '/youtube-playlist/': {
+    target: 'https://www.youtube.com',
+    changeOrigin: true,
+    rewrite: (url: string) => url.replace('/youtube-playlist/', '/feeds/videos.xml?playlist_id='),
+  },
+}
+
 export default defineConfig({
   plugins: [
     {
@@ -22,7 +31,9 @@ export default defineConfig({
     },
     react(),
   ],
+  preview: { proxy },
   server: {
+    proxy,
     hmr: {
       host: 'talks.localhost',
     },

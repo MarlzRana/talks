@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { loadYouTube } from '../lib/dance-music'
+import { loadYouTube, songsIn } from '../lib/dance-music'
 import type { Track, YouTubePlayer } from '../lib/dance-music'
 import styles from './party.module.css'
 
 const ENDED = 0
 const PLAYING = 1
+/** YouTube can refuse a song without saying so, leaving a black box */
+const START_BY_MS = 6000
 
 interface DancePlayerProps {
   tracks: Track[]
@@ -18,38 +20,72 @@ export default function DancePlayer({ tracks, playing, onUnavailable }: DancePla
   const holder = useRef<HTMLDivElement>(null)
   const player = useRef<YouTubePlayer | null>(null)
   const [ready, setReady] = useState(false)
-  const latest = useRef({ playing, onUnavailable, index: 0, failures: 0 })
+  const latest = useRef({ playing, onUnavailable })
   latest.current.playing = playing
   latest.current.onUnavailable = onUnavailable
 
   const next = useRef(() => {})
+  const started = useRef(() => {})
 
   useEffect(() => {
     let gone = false
+    let queue = tracks
+    let index = 0
+    let failures = 0
+    let watchdog = 0
     const state = latest.current
-    state.index = 0
-    state.failures = 0
 
-    const open = (index: number) => {
-      const track = tracks[index % tracks.length]!
-      const p = player.current!
-      state.index = index
+    const expectStart = () => {
+      window.clearTimeout(watchdog)
+      watchdog = window.setTimeout(() => state.playing && failed(), START_BY_MS)
+    }
+    const open = (to: number) => {
+      const p = player.current
+      if (!p) return
+      index = to % queue.length
+      const track = queue[index]!
       if (track.kind === 'video') state.playing ? p.loadVideoById(track.id) : p.cueVideoById(track.id)
       else {
         const list = { listType: 'playlist' as const, list: track.id }
         state.playing ? p.loadPlaylist(list) : p.cuePlaylist(list)
       }
+      if (state.playing) expectStart()
     }
     const skip = () => {
       const p = player.current
       if (!p) return
-      const list = tracks[state.index % tracks.length]?.kind === 'playlist' ? p.getPlaylist() : null
-      if (list && p.getPlaylistIndex() < list.length - 1) p.nextVideo()
-      else open(state.index + 1)
+      const list = queue[index]?.kind === 'playlist' ? p.getPlaylist() : null
+      if (list && p.getPlaylistIndex() < list.length - 1) {
+        p.nextVideo()
+        expectStart()
+      } else open(index + 1)
+    }
+    const failed = async () => {
+      window.clearTimeout(watchdog)
+      const track = queue[index]!
+      if (track.kind === 'playlist' && !player.current?.getPlaylist()?.length) {
+        const { songs } = await songsIn(track.id)
+        if (gone) return
+        if (songs.length) {
+          queue = queue.flatMap((t) => (t === track ? songs : [t]))
+          return open(index)
+        }
+      }
+      failures++
+      if (failures >= queue.length + 2) state.onUnavailable()
+      else skip()
     }
     next.current = skip
+    started.current = expectStart
 
-    loadYouTube().then((YT) => {
+    const prepare = async () => {
+      const lists = await Promise.all(tracks.map(async (track) => {
+        if (track.kind === 'video') return [track]
+        const { songs, complete } = await songsIn(track.id)
+        return complete ? songs : [track]
+      }))
+      queue = lists.flat()
+      const YT = await loadYouTube()
       if (gone || !holder.current) return
       const target = document.createElement('div')
       holder.current.replaceChildren(target)
@@ -66,24 +102,22 @@ export default function DancePlayer({ tracks, playing, onUnavailable }: DancePla
           },
           onStateChange: ({ data }) => {
             if (data === PLAYING) {
-              state.failures = 0
+              window.clearTimeout(watchdog)
+              failures = 0
               // A song that was still loading when the music stopped must not start mid-freeze
               if (!state.playing) player.current?.pauseVideo()
             }
-            if (data === ENDED && tracks[state.index % tracks.length]?.kind === 'video') open(state.index + 1)
+            if (data === ENDED && queue[index]?.kind === 'video') open(index + 1)
           },
-          // Some songs aren't allowed to play outside YouTube, so move on to the next
-          onError: () => {
-            state.failures++
-            if (state.failures > Math.max(tracks.length, 5)) state.onUnavailable()
-            else skip()
-          },
+          onError: () => void failed(),
         },
       })
-    }, () => !gone && state.onUnavailable())
+    }
+    prepare().catch(() => !gone && state.onUnavailable())
 
     return () => {
       gone = true
+      window.clearTimeout(watchdog)
       player.current?.destroy()
       player.current = null
       setReady(false)
@@ -92,8 +126,10 @@ export default function DancePlayer({ tracks, playing, onUnavailable }: DancePla
 
   useEffect(() => {
     if (!ready) return
-    if (playing) player.current?.playVideo()
-    else player.current?.pauseVideo()
+    if (playing) {
+      player.current?.playVideo()
+      started.current()
+    } else player.current?.pauseVideo()
   }, [playing, ready])
 
   // Clicking the video moves the keyboard into it, which would stop the space bar working

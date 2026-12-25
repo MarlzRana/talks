@@ -72,7 +72,7 @@ export default function FreezeDance({ live }: { live: boolean }) {
       {phase === 'ready' && !picking && (
         <button className={styles.pickMusic} onMouseDown={(e) => e.preventDefault()} onClick={() => setPicking(true)}>{tracks.length ? 'Change Music' : 'Use My Music'}</button>
       )}
-      {unavailable && phase === 'ready' && <p className={styles.musicProblem} role="alert">Those links wouldn’t play here, so I’m using the party tune.</p>}
+      {unavailable && <p className={styles.musicProblem} role="alert">Those links wouldn’t play here, so I’m using the party tune.</p>}
       {picking && <MusicPicker onClose={() => setPicking(false)} />}
       <PlayerRow
         big
