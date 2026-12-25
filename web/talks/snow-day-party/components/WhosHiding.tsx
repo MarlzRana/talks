@@ -84,7 +84,7 @@ export default function WhosHiding({ live }: { live: boolean }) {
     <Stage live={live} mood={current ? 'thinking' : 'lobby'}>
       <div className={styles.heading}>
         <motion.h1 key={heading} initial={{ scale: 0.7, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 18 }}>{heading.replace(/a (Owl)/, 'an $1')}</motion.h1>
-        <p>{finished ? 'Press space for the chocolate' : !current ? 'Add some players first' : revealed ? 'Press space for the next turn' : peek < 0 ? 'Press space for the first peek' : 'Press space for another peek'}</p>
+        <p>{finished ? 'Press space for the prize' : !current ? 'Add some players first' : revealed ? 'Press space for the next turn' : peek < 0 ? 'Press space for the first peek' : 'Press space for another peek'}</p>
       </div>
       {current && (
         <div className={styles.hideout} key={turn}>

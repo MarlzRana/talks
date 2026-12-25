@@ -30,10 +30,6 @@ export const hooray: Cue = (v) => {
   ;[5, 7, 8, 10].forEach((d) => bell(v, d, 0.95, 0.1))
   jingle(v, 0.95, 8, 0.14, 0.04)
 }
-export const treats: Cue = (v) => {
-  ;[12, 10, 13, 8, 12, 10, 15, 8, 10, 12].forEach((d, i) => pluck(v, d, 0.1 + i * 0.11, 0.1))
-  pad(v, [0, 3, 5], 0.2, 0.035, 2.5)
-}
 export const hangBaubles = (count: number): Cue => (v) => {
   for (let i = 0; i < count; i++) bell(v, [5, 7, 8, 10, 12][i % 5]!, 0.3 + i * 0.35, 0.09)
 }

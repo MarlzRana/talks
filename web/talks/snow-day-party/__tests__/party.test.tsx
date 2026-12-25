@@ -1,9 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import FreezeDance from '../components/FreezeDance'
+import PrizeSlide from '../components/PrizeSlide'
 import WhatsMissing from '../components/WhatsMissing'
 import WhosHiding, { planTurns } from '../components/WhosHiding'
-import { addPlayer, editPlayer, emptyParty, leaders, nextAnimal, update } from '../lib/party-store'
+import { addPlayer, editPlayer, emptyParty, leaders, nextAnimal, setWinners, update } from '../lib/party-store'
 import type { Party } from '../lib/party-store'
 import { slides } from '../slides'
 
@@ -68,6 +69,15 @@ describe('games', () => {
       space()
     }
     expect(screen.getByText('Cleo Wins!')).toBeInTheDocument()
+  })
+
+  it('gives one candy cane, settling a tie first', () => {
+    update((p) => setWinners(p, 'hiding', [p.players[0]!.id, p.players[1]!.id]))
+    render(<PrizeSlide live game="hiding" />)
+    expect(screen.getByText('It’s a Tie!')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /^Ben/ }))
+    expect(screen.getByText('A Candy Cane for Ben!')).toBeInTheDocument()
+    expect(stored().winners.hiding).toEqual([stored().players[1]!.id])
   })
 
   it('skips anyone sitting out, and never hides the same animal twice', () => {

@@ -59,7 +59,7 @@ export default function FreezeDance({ live }: { live: boolean }) {
   useGameKey(live && phase === 'dancing' && !winner, () => {})
 
   const heading = winner ? `${winner.name} Wins!` : phase === 'ready' ? 'Everybody Up!' : phase === 'frozen' ? 'Freeze!' : MOVES[round % MOVES.length]
-  const hint = winner ? 'Press space for the chocolate' : phase === 'ready' ? 'Press space to start the music' : phase === 'frozen' ? 'Tap anyone who wobbled, then press space to dance again' : 'Listen for the music to stop…'
+  const hint = winner ? 'Press space for the prize' : phase === 'ready' ? 'Press space to start the music' : phase === 'frozen' ? 'Tap anyone who wobbled, then press space to dance again' : 'Listen for the music to stop…'
 
   return (
     <Stage live={live} mood="race">

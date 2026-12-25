@@ -4,7 +4,7 @@ import { useStepCue } from '@talks/christmas-2026-pub-quiz/lib/useStepCue'
 import * as cues from '../lib/cues'
 import { useParty } from '../lib/party-store'
 import Animal from './Animal'
-import { TreatRain } from './TreatSlide'
+import Falling from './Falling'
 import styles from './party.module.css'
 
 const SPOTS = [[50, 27], [40, 42], [60, 43], [32, 60], [50, 57], [68, 60], [25, 78], [42, 76], [59, 76], [75, 78]] as const
@@ -39,7 +39,7 @@ export default function TreeSlide({ step, live }: { step: number; live: boolean 
           )
         })}
       </div>
-      {lit && <TreatRain />}
+      {lit && <Falling shape="star" />}
     </Stage>
   )
 }
