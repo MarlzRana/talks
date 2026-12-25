@@ -57,13 +57,13 @@ export default function ScoreEntrySlide({ section, live }: { section: Section; l
 
   return (
     <Stage live={live} cue={cues.scores}>
-      <Panel title={`${section.title} scores`} aside={section.max ? `Out of ${section.max}, half points allowed` : 'Any number of points'}>
-        {teams.length === 0 && <p className={styles.lede}>Add your teams on the “Who’s playing?” slide first.</p>}
+      <Panel title={`${section.title} Scores`} aside={section.max ? `Out of ${section.max}, half points allowed` : 'Any number of points'}>
+        {teams.length === 0 && <p className={styles.lede}>Add your teams on the “Who’s Playing?” slide first.</p>}
         <ul className={styles.teamGrid}>
           {teams.map((team) => (
             <li key={team.id} className={styles.teamRow} style={{ borderColor: team.color }}>
               <span className={styles.teamName}>{team.name}</span>
-              {jokers[team.id] === section.id && <span className={styles.double}>×2 joker</span>}
+              {jokers[team.id] === section.id && <span className={styles.double}>×2 Joker</span>}
               <ScoreInput team={team} section={section} />
             </li>
           ))}

@@ -54,7 +54,7 @@ export default function JokerSlide({ live }: { live: boolean }) {
         </div>
 
         <header className={styles.call}>
-          <h1>{everyoneIn ? 'All jokers are in play!' : 'Play your joker'}</h1>
+          <h1>{everyoneIn ? 'All Jokers Are in Play!' : 'Play Your Joker'}</h1>
           <p aria-live="polite">
             {current && <><b style={teamColor(current)}>{current.name}</b>, which round counts double?</>}
             {everyoneIn && 'No take-backs. Well, maybe one.'}
@@ -98,7 +98,7 @@ export default function JokerSlide({ live }: { live: boolean }) {
 
         {waiting.length > 1 && (
           <div className={styles.queue}>
-            <span>Up next</span>
+            <span>Up Next</span>
             {waiting.filter((team) => team !== current).map((team) => (
               <button key={team.id} style={teamColor(team)} onMouseDown={keepFocus} onClick={() => setCalledUp(team.id)}>{team.name}</button>
             ))}

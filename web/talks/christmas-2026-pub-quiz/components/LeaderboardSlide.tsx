@@ -47,8 +47,8 @@ export default function LeaderboardSlide({ sections, revealed, live }: Leaderboa
   return (
     <Stage live={live} cue={revealed ? undefined : cues.startLine} mood="race">
       <header className={styles.header}>
-        <h1>{revealed ? 'Leaderboard' : 'And they’re off…'}</h1>
-        <p>{state.teams.length === 0 ? 'Add your teams on the “Who’s playing?” slide first.' : revealed ? `After ${latest.title}` : `${latest.title} scores are in`}</p>
+        <h1>{revealed ? 'Leaderboard' : 'And They’re Off…'}</h1>
+        <p>{state.teams.length === 0 ? 'Add your teams on the “Who’s Playing?” slide first.' : revealed ? `After ${latest.title}` : `${latest.title} scores are in`}</p>
       </header>
       <ol className={styles.lanes} style={{ '--lane': `${lane}cqw` } as CSSProperties}>
         {state.teams.map((team) => {

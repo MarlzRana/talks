@@ -8,7 +8,7 @@ export default function GoodbyeSlide({ live }: { live: boolean }) {
     <Stage live={live} cue={cues.title} mood="lobby">
       <SleighScene>
         <div className={styles.titleBlock}>
-          <h1 className={styles.hero}>Thank you<br />for playing</h1>
+          <h1 className={styles.hero}>Thank You<br />for Playing</h1>
           <p className={styles.lede}>Happy Christmas!</p>
         </div>
       </SleighScene>

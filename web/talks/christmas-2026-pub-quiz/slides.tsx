@@ -56,7 +56,7 @@ const challengeIntro = (challenge: Challenge) => slide(({ live }) => <ChallengeS
 export const slides: SlideModule[] = [
   slide(({ live }) => <TitleSlide live={live} />),
   slide(({ live }) => <TeamsSlide live={live} />),
-  slide(({ live }) => <JokerSlide live={live} />, { notes: 'The jester calls up each team in turn. Click a card to play their joker on that round. Click a team on a card to take it back, or under “Up next” to call them first.' }),
+  slide(({ live }) => <JokerSlide live={live} />, { notes: 'The jester calls up each team in turn. Click a card to play their joker on that round. Click a team on a card to take it back, or under “Up Next” to call them first.' }),
   ...roundSlides('geography'),
   ...roundSlides('culture'),
   ...roundSlides('science'),

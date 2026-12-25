@@ -27,7 +27,7 @@ export default function QuestionSlide({ round, index, phase, live }: QuestionSli
     <Stage live={live} cue={cue} mood={answering ? 'calm' : 'thinking'}>
       {Scene && <Scene phase={phase} />}
       <div className={styles.questionBlock}>
-        <p className={styles.kicker}>{round.title} {answering ? 'answer' : 'question'} {index + 1}</p>
+        <p className={styles.kicker}>{round.title} {answering ? 'Answer' : 'Question'} {index + 1}</p>
         <h1 className={styles.question} data-long={question.q.length > 62}>{question.q}</h1>
       </div>
       {question.options ? (

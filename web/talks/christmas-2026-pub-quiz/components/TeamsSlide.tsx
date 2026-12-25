@@ -14,7 +14,7 @@ export default function TeamsSlide({ live }: { live: boolean }) {
 
   return (
     <Stage live={live} cue={cues.teams} mood="lobby">
-      <Panel title="Who’s playing?" aside={`${teams.length} ${teams.length === 1 ? 'team' : 'teams'}`}>
+      <Panel title="Who’s Playing?" aside={`${teams.length} ${teams.length === 1 ? 'team' : 'teams'}`}>
         <form
           className={styles.addTeam}
           onSubmit={(e) => {
@@ -32,11 +32,11 @@ export default function TeamsSlide({ live }: { live: boolean }) {
             value={draft}
             maxLength={28}
             disabled={full}
-            placeholder={full ? 'That’s the maximum number of teams' : 'Team name'}
+            placeholder={full ? 'That’s the maximum number of teams' : 'Team Name'}
             aria-label="New team name"
             onChange={(e) => setDraft(e.target.value)}
           />
-          <button className={styles.button} disabled={full || !draft.trim()}>Add team</button>
+          <button className={styles.button} disabled={full || !draft.trim()}>Add Team</button>
         </form>
         <ul className={styles.teamGrid}>
           {teams.map((team) => (
@@ -66,7 +66,7 @@ export default function TeamsSlide({ live }: { live: boolean }) {
               setConfirming(!confirming)
             }}
           >
-            {confirming ? 'Click again to erase all teams and scores' : 'Start a new game'}
+            {confirming ? 'Click again to erase all teams and scores' : 'Start a New Game'}
           </button>
         )}
       </Panel>

@@ -54,7 +54,7 @@ export default function PodiumSlide({ sections, step, live }: { sections: Sectio
 
   return (
     <Stage live={live} cue={cues.drumroll} mood={finished ? 'lobby' : 'race'}>
-      <h1 className={styles.title}>{!all.length ? 'Add your teams to fill the podium' : finished ? (joint ? 'It’s a tie at the top!' : `${at(0)!.team.name} win!`) : 'And the winners are…'}</h1>
+      <h1 className={styles.title}>{!all.length ? 'Add Your Teams to Fill the Podium' : finished ? (joint ? 'It’s a Tie at the Top!' : `${at(0)!.team.name} Win!`) : 'And the Winners Are…'}</h1>
       <div className={styles.podium}>
         {PLACES.map(({ position, step: shownAt }) => {
           const place = at(position)

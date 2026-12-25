@@ -15,7 +15,7 @@ it('adds and removes teams with real clicks inside the swipeable player', async 
   render(<DeckPlayer slides={slides} currentIndex={1} direction={1} />)
 
   await user.type(screen.getByLabelText('New team name'), 'Sprout Squad')
-  await user.click(screen.getByRole('button', { name: 'Add team' }))
+  await user.click(screen.getByRole('button', { name: 'Add Team' }))
   expect(screen.getByLabelText('Rename Sprout Squad')).toBeInTheDocument()
 
   await user.click(screen.getByRole('button', { name: 'Remove Sprout Squad' }))
@@ -29,7 +29,7 @@ it('calls up each team to play a joker, and lets them take it back', async () =>
 
   await user.click(screen.getByRole('button', { name: 'Play Sprout Squad’s joker on Science' }))
   await user.click(screen.getByRole('button', { name: 'Play Gravy Train’s joker on London' }))
-  expect(screen.getByText('All jokers are in play!')).toBeInTheDocument()
+  expect(screen.getByText('All Jokers Are in Play!')).toBeInTheDocument()
 
   await user.click(screen.getByRole('button', { name: 'Take back Sprout Squad’s joker' }))
   expect(screen.getByRole('button', { name: 'Play Sprout Squad’s joker on Science' })).toBeInTheDocument()
