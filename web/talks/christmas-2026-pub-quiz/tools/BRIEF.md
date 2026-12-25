@@ -2,11 +2,13 @@
 
 You are making the animation and sounds for ONE question in a Christmas pub quiz shown on a big screen. Your message gives you the question, its answer and an idea. Improve on the idea if you can. Aim for charming, witty and instantly readable from the back of a room.
 
+`scenes/questions/big-ben.tsx` and `island-state.tsx` set the quality bar: real character, a small story with a comic payoff, and polished shapes. Read one for technique, but invent your own idea, cast and composition. Not everything needs a face.
+
 ## Rules
 - Create exactly one file: `scenes/questions/<question-id>.tsx`. Edit nothing else.
-- Do not start other agents, ask questions, or run any command except the check command and `hc send`.
+- Do not start other agents or ask questions. The only commands you need are the check command and `hc send`. Never run git, install anything, or touch files outside your own scene. To see the helpers, read `lib/cues.ts` and `lib/useFrame.ts`.
 - **The question phase must not give away the answer**: no answer text, no flag, map, count or colour that reveals it. The answer phase pays it off.
-- **All artwork is original.** Never draw recognisable characters, real people, brand logos, badges, or copies of famous artworks, posters, games or film scenes. Use plain objects of your own design. Never quote lyrics or play a known tune.
+- **All artwork is original.** Never draw, or make a lightly changed version of, recognisable characters, real people, brand logos, badges, or copies of famous artworks, posters, games or film scenes. Use plain objects of your own design. Never quote lyrics or play a known tune.
 - Do not write the answer as text. The slide already shows it.
 - No emoji. No gradients needed. Few comments.
 

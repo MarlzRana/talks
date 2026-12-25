@@ -1,4 +1,4 @@
-export type IntroSceneName = 'globe'
+export type IntroSceneName = 'globe' | 'stage' | 'lab' | 'street' | 'tree'
 
 export interface Question {
   /** Also the name of its scene file in scenes/questions/ */
@@ -17,7 +17,7 @@ export interface Round {
   id: string
   title: string
   tagline: string
-  scene?: IntroSceneName
+  scene: IntroSceneName
   questions: Question[]
 }
 
@@ -46,6 +46,7 @@ export const rounds: Round[] = [
     id: 'culture',
     title: 'Culture',
     tagline: 'How cultured are you?',
+    scene: 'stage',
     questions: [
       { id: 'world-cup-winner', q: 'Which country won the 2026 men’s football World Cup?', options: ['Argentina', 'Spain', 'France', 'England'], answer: 'Spain', seconds: 25, fact: 'They beat Argentina 1–0 after extra time. England came third.' },
       { id: 'eurovision', q: 'Which country won Eurovision in 2026?', options: ['Israel', 'Romania', 'Bulgaria', 'Australia'], answer: 'Bulgaria', seconds: 30, fact: 'DARA won in Vienna. It was Bulgaria’s first win.' },
@@ -65,6 +66,7 @@ export const rounds: Round[] = [
     id: 'science',
     title: 'Science',
     tagline: 'Were you paying attention in science?',
+    scene: 'lab',
     questions: [
       { id: 'around-the-moon', q: 'How many astronauts flew around the Moon on Artemis II in April 2026?', options: ['2', '3', '4', '7'], answer: '4', seconds: 30, fact: 'The first people to travel to the Moon in over 50 years.' },
       { id: 'ice-detector', q: 'The 2026 Physics Nobel was for a detector buried in ice. On which continent?', answer: 'Antarctica', seconds: 35, fact: 'Francis Halzen won for IceCube, which detects neutrinos at the South Pole.' },
@@ -84,10 +86,11 @@ export const rounds: Round[] = [
     id: 'london',
     title: 'London',
     tagline: 'We should all know something about where we live',
+    scene: 'street',
     questions: [
       { id: 'central-line', q: 'What colour is the Central line on the Tube map?', options: ['Red', 'Blue', 'Green', 'Yellow'], answer: 'Red', seconds: 20, fact: 'Watch for people putting the Piccadilly’s blue.' },
       { id: 'shortest-line', q: 'Which is the shortest London Underground line?', options: ['Bakerloo', 'Waterloo & City', 'Victoria', 'Circle'], answer: 'Waterloo & City', seconds: 30, fact: 'It only has two stations.' },
-      { id: 'big-ben', q: 'Strictly speaking, Big Ben is the name of what?', options: ['The tower', 'The clock', 'The bell', 'The architect'], answer: 'The bell', seconds: 25, fact: 'The tower is the Elizabeth Tower.' },
+      { id: 'big-ben', q: 'Strictly speaking, Big Ben is the name of what?', options: ['The tower', 'The clock', 'The bell', 'The architect'], answer: 'The bell', seconds: 25, fact: 'The tower is the Elizabeth Tower.' },
       { id: 'stamford-bridge', q: 'Which football club plays at Stamford Bridge?', options: ['Fulham', 'Arsenal', 'West Ham', 'Chelsea'], answer: 'Chelsea', seconds: 20, fact: 'Fulham’s ground, Craven Cottage, is less than two miles away.' },
       { id: 'great-fire', q: 'In what year was the Great Fire of London?', options: ['1066', '1605', '1666', '1766'], answer: '1666', seconds: 25, fact: 'It started in a bakery on Pudding Lane.' },
       { id: 'lifting-bridge', q: 'Which London bridge lifts to let tall ships through?', answer: 'Tower Bridge', seconds: 20, fact: 'It’s often mistaken for London Bridge.' },
@@ -103,6 +106,7 @@ export const rounds: Round[] = [
     id: 'christmas',
     title: 'Christmas',
     tagline: 'We should know something about this, today of all days',
+    scene: 'tree',
     questions: [
       { id: 'christmas-number-one', q: 'Who had the UK Christmas number one in 2025?', options: ['Kylie Minogue', 'Wham!', 'Mariah Carey', 'Ed Sheeran'], answer: 'Kylie Minogue', seconds: 30, fact: 'Her song XMAS beat Wham!’s Last Christmas.' },
       { id: 'birthplace', q: 'In which town was Jesus born?', answer: 'Bethlehem', seconds: 20, fact: 'He grew up in Nazareth.' },

@@ -1,6 +1,6 @@
 import type { Round } from '../quiz'
 import { introScenes } from '../scenes'
-import { genericQuestion, introCues } from '../lib/cues'
+import { introCues } from '../lib/cues'
 import { useQuiz } from '../lib/score-store'
 import { JesterHead } from '../scenes/Jester'
 import Stage from './Stage'
@@ -9,11 +9,11 @@ import styles from './quiz.module.css'
 export default function RoundIntroSlide({ round, number, live }: { round: Round; number: number; live: boolean }) {
   const { teams, jokers } = useQuiz()
   const doubling = teams.filter((team) => jokers[team.id] === round.id)
-  const Scene = round.scene && introScenes[round.scene]
+  const Scene = introScenes[round.scene]
 
   return (
-    <Stage live={live} cue={round.scene ? introCues[round.scene] : genericQuestion} mood="lobby">
-      {Scene && <Scene />}
+    <Stage live={live} cue={introCues[round.scene]} mood="lobby">
+      <Scene />
       <div className={styles.introBlock}>
         <p className={styles.kicker}>Round {number}</p>
         <h1 className={styles.introTitle}>{round.title}</h1>

@@ -2,6 +2,10 @@ import type { ComponentType } from 'react'
 import type { Cue } from '../lib/sound'
 import type { IntroSceneName } from '../quiz'
 import GlobeScene from './GlobeScene'
+import LabScene from './LabScene'
+import StageScene from './StageScene'
+import StreetScene from './StreetScene'
+import TreeScene from './TreeScene'
 
 export interface SceneProps {
   phase: 'question' | 'answer'
@@ -22,4 +26,8 @@ export const questionScenes: Record<string, QuestionScene | undefined> = Object.
 
 export const introScenes: Record<IntroSceneName, ComponentType> = {
   globe: GlobeScene,
+  stage: StageScene,
+  lab: LabScene,
+  street: StreetScene,
+  tree: TreeScene,
 }

@@ -143,4 +143,26 @@ export const introCues: Record<IntroSceneName, Cue> = {
     pad(v, [-5, 0, 3], 0.2, 0.04, 4)
     ;[0, 3, 5, 7, 8, 10, 13].forEach((d, i) => pluck(v, d, 0.5 + i * 0.17, 0.08))
   },
+  // Curtains swish apart, then a small fanfare as the masks pop up
+  stage: (v) => {
+    air(v, 0.3, 1.5, 0.05, 500, 1800)
+    ;[3, 5, 7].forEach((d, i) => bell(v, d, 1 + i * 0.15, 0.08))
+    pad(v, [0, 3, 5], 1.4, 0.035, 3)
+  },
+  // Bubbles
+  lab: (v) => {
+    ;[7, 10, 8, 12, 9, 13, 10, 15].forEach((d, i) => musicBox(v, d, 0.3 + i * 0.16 + (i % 3) * 0.04, 0.06))
+    pad(v, [-3, 0, 4], 0.3, 0.035, 3.5)
+  },
+  // Houses pop up one by one, then the clock chimes
+  street: (v) => {
+    ;[0, 2, 3, 5, 7].forEach((d, i) => pluck(v, d, 0.2 + i * 0.12, 0.11))
+    ;[5, 3, 4, 0].forEach((d, i) => bell(v, d, 1.1 + i * 0.32, 0.09))
+  },
+  // Baubles appear, then the star lands
+  tree: (v) => {
+    jingle(v, 0.1, 8, 0.15, 0.035)
+    ;[5, 7, 8, 10, 7, 8, 10, 12].forEach((d, i) => musicBox(v, d, 0.9 + i * 0.12, 0.07))
+    ;[5, 8, 10, 12].forEach((d) => bell(v, d, 2.2, 0.08))
+  },
 }
