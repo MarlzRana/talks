@@ -1,0 +1,177 @@
+Here are my quiz question picks:
+{
+ "picks": [
+  {
+   "round": "geography",
+   "need": 12,
+   "accepted": [
+    "geography-1",
+    "geography-4",
+    "geography-5",
+    "geography-6",
+    "geography-7",
+    "geography-9",
+    "geography-10",
+    "geography-12",
+    "geography-13",
+    "geography-14",
+    "geography-15",
+    "geography-17",
+    "geography-19"
+   ],
+   "rejected": [
+    "geography-2",
+    "geography-3",
+    "geography-8",
+    "geography-11",
+    "geography-16",
+    "geography-18",
+    "geography-20"
+   ]
+  },
+  {
+   "round": "culture",
+   "need": 12,
+   "accepted": [
+    "culture-1",
+    "culture-2",
+    "culture-4",
+    "culture-5",
+    "culture-6",
+    "culture-7",
+    "culture-8",
+    "culture-11",
+    "culture-13",
+    "culture-14",
+    "culture-17",
+    "culture-18",
+    "culture-19",
+    "culture-20"
+   ],
+   "rejected": [
+    "culture-3",
+    "culture-9",
+    "culture-10",
+    "culture-12",
+    "culture-15",
+    "culture-16"
+   ]
+  },
+  {
+   "round": "science",
+   "need": 12,
+   "accepted": [
+    "science-1",
+    "science-2",
+    "science-3",
+    "science-4",
+    "science-5",
+    "science-6",
+    "science-7",
+    "science-8",
+    "science-9",
+    "science-10",
+    "science-11",
+    "science-12",
+    "science-14",
+    "science-15",
+    "science-16",
+    "science-17",
+    "science-18",
+    "science-19",
+    "science-20"
+   ],
+   "rejected": [
+    "science-13"
+   ]
+  },
+  {
+   "round": "london",
+   "need": 12,
+   "accepted": [
+    "london-3",
+    "london-5",
+    "london-6",
+    "london-7",
+    "london-8",
+    "london-9",
+    "london-10",
+    "london-11",
+    "london-12",
+    "london-13",
+    "london-14",
+    "london-15",
+    "london-16",
+    "london-18",
+    "london-19",
+    "london-20"
+   ],
+   "rejected": [
+    "london-1",
+    "london-2",
+    "london-4",
+    "london-17"
+   ]
+  },
+  {
+   "round": "christmas",
+   "need": 12,
+   "accepted": [
+    "christmas-1",
+    "christmas-2",
+    "christmas-3",
+    "christmas-5",
+    "christmas-6",
+    "christmas-7",
+    "christmas-8",
+    "christmas-9",
+    "christmas-10",
+    "christmas-11",
+    "christmas-13",
+    "christmas-14",
+    "christmas-15",
+    "christmas-16",
+    "christmas-17",
+    "christmas-18",
+    "christmas-19",
+    "christmas-20"
+   ],
+   "rejected": [
+    "christmas-4",
+    "christmas-12"
+   ]
+  },
+  {
+   "round": "dont-think",
+   "need": 15,
+   "accepted": [
+    "dont-think-1",
+    "dont-think-2",
+    "dont-think-3",
+    "dont-think-4",
+    "dont-think-5",
+    "dont-think-6",
+    "dont-think-7",
+    "dont-think-8",
+    "dont-think-9",
+    "dont-think-10",
+    "dont-think-11",
+    "dont-think-12",
+    "dont-think-13",
+    "dont-think-14",
+    "dont-think-15",
+    "dont-think-16",
+    "dont-think-17",
+    "dont-think-18",
+    "dont-think-19",
+    "dont-think-20"
+   ],
+   "rejected": []
+  }
+ ],
+ "notes": {
+  "geography-9": "Make this multi-choice\n",
+  "science-15": "Change this to degrees celsius (for UK folk)\n",
+  "science-17": "Make this multi choice\n"
+ }
+}

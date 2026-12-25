@@ -1,0 +1,340 @@
+.titleBlock,
+.introBlock,
+.questionBlock,
+.answers {
+  position: absolute;
+  font-family: var(--font-display);
+}
+
+.titleBlock {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-bottom: 5cqw;
+}
+
+.hero {
+  font-size: 11.5cqw;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+}
+
+.lede {
+  margin-top: 1.6cqw;
+  font-size: 2.1cqw;
+  line-height: 1.35;
+  color: var(--talk-ink-muted);
+}
+
+.kicker {
+  font-size: 2cqw;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.introBlock {
+  left: 7cqw;
+  top: 0;
+  bottom: 0;
+  width: 42cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.introTitle {
+  font-size: 7.6cqw;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.questionBlock {
+  top: 8cqw;
+  left: 8cqw;
+  right: 8cqw;
+  text-align: center;
+}
+
+.question {
+  margin-top: 0.6cqw;
+  font-size: 4.6cqw;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.question[data-long='true'] { font-size: 3.9cqw; }
+
+/* Options and answers share the bottom strip, leaving the middle of the slide to the scene */
+.options {
+  position: absolute;
+  left: 5cqw;
+  right: 11cqw;
+  bottom: 3.4cqw;
+  height: 6.2cqw;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2cqw;
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  padding: 0 1.4cqw;
+  font-size: 1.9cqw;
+  font-weight: 700;
+  line-height: 1.1;
+  background: var(--night);
+  border: 0.18cqw solid var(--hill-near);
+  border-radius: 1cqw;
+}
+
+.option b { color: var(--amber); }
+.option[data-state] { animation: 0.5s var(--reveal) both; }
+.option[data-state='wrong'] { animation-name: wrong; }
+.option[data-state='right'] { animation-name: right; }
+.option[data-state='right'] b { animation: rightLetter 0.5s var(--reveal) both; }
+
+@keyframes wrong { to { opacity: 0.35; } }
+@keyframes rightLetter { to { color: var(--night); } }
+@keyframes right {
+  50% { transform: scale(1.12) rotate(-2deg); }
+  to { background: var(--amber); border-color: var(--amber); color: var(--night); }
+}
+
+.answers {
+  left: 5cqw;
+  right: 5cqw;
+  bottom: 2.6cqw;
+  display: flex;
+  justify-content: center;
+  gap: 1.4cqw;
+}
+
+.answer {
+  padding: 0.7cqw 2.6cqw;
+  font-size: 4.6cqw;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: var(--night);
+  background: var(--amber);
+  border-radius: 1.4cqw;
+}
+
+.answers:has(.answer:nth-child(2)) .answer { font-size: 3.2cqw; }
+.answers:has(.answer:nth-child(4)) .answer { padding: 0.7cqw 1.4cqw; font-size: 2.3cqw; }
+
+.jokers {
+  display: flex;
+  align-items: center;
+  gap: 1.6cqw;
+  margin-top: 2.4cqw;
+}
+
+.cameo {
+  flex: none;
+  width: 9cqw;
+  height: 8cqw;
+  overflow: visible;
+}
+
+.small {
+  font-size: 1.35cqw;
+  color: var(--talk-ink-muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7cqw;
+  margin-top: 0.9cqw;
+  list-style: none;
+}
+
+.chip {
+  padding: 0.6cqw 1.3cqw;
+  font-size: 1.35cqw;
+  font-weight: 600;
+  color: var(--night);
+  border-radius: 99px;
+}
+
+.panel {
+  position: absolute;
+  inset: 7.5cqw 11cqw 5cqw;
+  display: flex;
+  flex-direction: column;
+  padding: 2.6cqw 3.2cqw;
+  background: var(--night);
+  border: 0.18cqw solid var(--hill-near);
+  border-radius: 1.6cqw;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 2cqw;
+}
+
+.panelTitle {
+  font: 800 4cqw/1 var(--font-display);
+  letter-spacing: -0.035em;
+}
+
+.aside {
+  font-size: 1.5cqw;
+  color: var(--talk-ink-muted);
+}
+
+.addTeam {
+  display: flex;
+  gap: 1cqw;
+  margin-bottom: 1.6cqw;
+}
+
+.input,
+.nameInput,
+.scoreInput {
+  min-width: 0;
+  font-family: var(--font-text);
+  color: var(--cream);
+  background: transparent;
+  border: 0;
+}
+
+.input {
+  flex: 1;
+  padding: 0.9cqw 1.4cqw;
+  font-size: 1.8cqw;
+  border: 0.16cqw solid var(--hill-near);
+  border-radius: 0.8cqw;
+}
+
+.input::placeholder,
+.scoreInput::placeholder { color: var(--talk-ink-muted); opacity: 0.7; }
+
+.button {
+  padding: 0 2cqw;
+  font: 700 1.7cqw var(--font-text);
+  color: var(--night);
+  background: var(--amber);
+  border: 0;
+  border-radius: 0.8cqw;
+  cursor: pointer;
+}
+
+.button:disabled { opacity: 0.4; cursor: default; }
+
+.quiet {
+  font: 500 1.2cqw var(--font-text);
+  color: var(--talk-ink-muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.quiet:hover { color: var(--cream); }
+
+.reset { margin-top: auto; align-self: flex-end; }
+
+.teamGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8cqw 1.6cqw;
+  list-style: none;
+}
+
+.teamRow {
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  height: 4cqw;
+  padding: 0 1.2cqw;
+  background: color-mix(in srgb, var(--hill-far) 55%, transparent);
+  border: 0.16cqw solid;
+  border-radius: 0.8cqw;
+}
+
+.nameInput,
+.teamName {
+  flex: 1;
+  font-size: 1.8cqw;
+  font-weight: 600;
+}
+
+.teamName {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.scoreInput {
+  width: 6cqw;
+  height: 2.9cqw;
+  font-size: 2cqw;
+  font-weight: 700;
+  text-align: center;
+  background: var(--night);
+  border-radius: 0.5cqw;
+}
+
+.double {
+  font-size: 1.2cqw;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+.input:focus-visible,
+.nameInput:focus-visible,
+.scoreInput:focus-visible,
+.button:focus-visible,
+.quiet:focus-visible {
+  outline: 0.2cqw solid var(--amber);
+  outline-offset: 0.15cqw;
+}
+
+.candle {
+  position: absolute;
+  right: 2cqw;
+  bottom: 2.5cqw;
+  width: 7cqw;
+  color: var(--cream);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.candle svg { display: block; width: 100%; overflow: visible; }
+.candle span { font: 800 2.2cqw var(--font-display); font-variant-numeric: tabular-nums; }
+.candle[data-idle='true'] { opacity: 0.45; }
+
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 0.4s ease-in-out infinite alternate;
+}
+
+.smoke { animation: smoke 2.4s ease-out forwards; }
+
+@keyframes flicker {
+  from { transform: scale(1, 0.92) rotate(-3deg); }
+  to { transform: scale(0.9, 1.1) rotate(3deg); }
+}
+
+@keyframes smoke {
+  to { transform: translateY(-20px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flame, .smoke { animation: none; }
+}
