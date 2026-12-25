@@ -1,0 +1,122 @@
+.header {
+  position: absolute;
+  top: 6.8cqw;
+  left: 7cqw;
+  right: 7cqw;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: var(--font-display);
+}
+
+.header h1 {
+  font-size: 4.8cqw;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.header p {
+  font-size: 1.9cqw;
+  color: var(--talk-ink-muted);
+}
+
+.lanes {
+  position: absolute;
+  top: 13.6cqw;
+  left: 5cqw;
+  right: 5cqw;
+  font-family: var(--font-display);
+  list-style: none;
+}
+
+.lane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: calc(var(--lane) - 0.5cqw);
+  display: grid;
+  grid-template-columns: 3cqw 21cqw 1fr 8cqw 8cqw;
+  align-items: center;
+  gap: 1cqw;
+  padding: 0 2cqw;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--hill-near) 38%, var(--talk-paper));
+  border-radius: 1cqw;
+  transition: background 0.4s, color 0.4s;
+}
+
+.lane[data-leading='true'] {
+  color: var(--night);
+  background: var(--cream);
+}
+
+.rank {
+  font-size: min(2.2cqw, calc(var(--lane) * 0.5));
+  opacity: 0.7;
+}
+
+.rank span { display: inline-block; }
+
+.name {
+  overflow: hidden;
+  font-size: min(2.1cqw, calc(var(--lane) * 0.46));
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.name small {
+  margin-left: 0.8cqw;
+  font-size: 0.65em;
+  opacity: 0.75;
+}
+
+.track {
+  position: relative;
+  height: 100%;
+}
+
+.track::before,
+.trail {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 20%;
+  height: 0.35cqw;
+  border-radius: 99px;
+}
+
+.track::before {
+  right: 0;
+  background: currentColor;
+  opacity: 0.14;
+}
+
+.sled {
+  position: absolute;
+  bottom: 20%;
+  height: min(4.6cqw, 72%);
+  margin-left: -1cqw;
+}
+
+.gained {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5cqw;
+  font-size: min(1.6cqw, calc(var(--lane) * 0.4));
+}
+
+.gained svg {
+  width: min(3.4cqw, calc(var(--lane) * 0.8));
+  height: min(3cqw, calc(var(--lane) * 0.7));
+  overflow: visible;
+}
+
+.total {
+  font-size: min(3.2cqw, calc(var(--lane) * 0.6));
+  font-weight: 800;
+  line-height: 1;
+  text-align: right;
+}

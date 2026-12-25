@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick the quiz questions</title>
+<style>
+  :root { --night:#1d1238; --paper:#271a4a; --far:#35245f; --near:#493379; --cream:#fff4df; --muted:#cdbfe6; --amber:#ffb443; --berry:#f0587c; --mint:#4cc9b0; }
+  * { box-sizing:border-box; margin:0 }
+  body { min-height:100vh; background:var(--paper); color:var(--cream); font:17px/1.5 -apple-system,system-ui,sans-serif }
+  button, textarea { font:inherit; color:inherit }
+  button { cursor:pointer; border:0; background:none }
+  :focus-visible { outline:3px solid var(--amber); outline-offset:3px }
+  .app { display:grid; grid-template-columns:330px minmax(0,1fr); height:100vh }
+  aside { background:var(--night); padding:24px 16px; overflow-y:auto }
+  h1 { font-size:26px; line-height:1.15; letter-spacing:-.03em; padding:0 8px 16px }
+  .tab { display:flex; justify-content:space-between; width:100%; padding:9px 12px; border-radius:9px; text-align:left; font-weight:600 }
+  .tab:hover { background:var(--far) } .tab[aria-current=true] { background:var(--near) }
+  .tab span { color:var(--muted); font-variant-numeric:tabular-nums } .tab.enough span { color:var(--mint) }
+  .list { list-style:none; padding:4px 0 12px }
+  .list button { display:grid; grid-template-columns:20px 1fr; width:100%; padding:5px 12px; text-align:left; font-size:14px; line-height:1.35; color:var(--muted); border-radius:7px }
+  .list button:hover, .list [aria-current=true] { background:var(--far); color:var(--cream) }
+  .yes b { color:var(--mint) } .no { opacity:.5 } .no b { color:var(--berry) }
+  main { display:flex; flex-direction:column; padding:28px clamp(20px,5vw,72px); overflow-y:auto }
+  .meta { display:flex; gap:14px; color:var(--amber); font-weight:600 } .meta i { font-style:normal; color:var(--mint) }
+  .card { flex:1; display:flex; flex-direction:column; justify-content:center; max-width:900px; padding:20px 0 }
+  h2 { margin:10px 0 24px; font-size:clamp(28px,3.6vw,50px); line-height:1.1; letter-spacing:-.03em; text-wrap:balance }
+  .options { display:grid; grid-template-columns:1fr 1fr; gap:10px; list-style:none; padding:0 }
+  .options li { padding:11px 16px; border:2px solid var(--near); border-radius:11px } .options b { margin-right:10px; color:var(--amber) }
+  .options .right { background:var(--amber); color:var(--night); border-color:var(--amber); font-weight:700 } .right b { color:inherit }
+  .answers { display:flex; flex-wrap:wrap; gap:10px } .answers span { padding:7px 20px; background:var(--amber); color:var(--night); border-radius:11px; font-size:24px; font-weight:700 }
+  dl { display:grid; grid-template-columns:auto 1fr; gap:6px 16px; margin:26px 0 18px } dt { color:var(--muted) }
+  textarea { width:100%; min-height:46px; padding:10px 14px; background:var(--night); border:2px solid var(--near); border-radius:11px; resize:vertical } textarea::placeholder { color:var(--muted) }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center }
+  .big { padding:13px 30px; border-radius:13px; font-size:20px; font-weight:700; color:var(--night) }
+  .accept { background:var(--mint) } .reject { background:var(--berry) } .big[aria-pressed=true] { box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--cream) }
+  .plain { padding:12px 16px; border-radius:11px; color:var(--muted) } .plain:hover { color:var(--cream); background:var(--far) }
+  kbd { margin-left:8px; padding:1px 7px; border:1px solid currentColor; border-radius:5px; font:600 13px ui-monospace,monospace; opacity:.75 }
+  .done { margin:16px 8px 0; padding:13px; width:calc(100% - 16px); border-radius:11px; background:var(--amber); color:var(--night); font-weight:700 }
+  .status { padding:10px 8px 0; font-size:14px; color:var(--muted) }
+  #fallback { margin:10px 8px 0; width:calc(100% - 16px); height:120px; font:12px ui-monospace,monospace }
+  @media (max-width:800px) { .app { grid-template-columns:1fr; height:auto } aside { order:2 } .list { display:none } .options { grid-template-columns:1fr } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <h1>Pick the quiz questions</h1>
+    <nav id="nav"></nav>
+    <button class="done" id="copy">Copy my picks</button>
+    <button class="plain" id="download">Save as a file instead</button>
+    <p class="status" id="status" aria-live="polite">Your picks save as you go.</p>
+    <textarea id="fallback" hidden readonly aria-label="Your picks, ready to copy"></textarea>
+  </aside>
+  <main id="main"></main>
+</div>
+<script src="candidates.js"></script>
+<script>
+  const KEY = 'christmas-quiz-review-2026'
+  const all = ROUNDS.flatMap((r) => r.items.map((item) => ({ ...item, round: r })))
+  let saved = {}
+  try { saved = JSON.parse(localStorage.getItem(KEY)) ?? {} } catch {}
+  const votes = saved.votes ?? {}, notes = saved.notes ?? {}
+  let at = Math.max(0, all.findIndex((x) => !votes[x.id]))
+
+  const $ = (id) => document.getElementById(id)
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ votes, notes })) } catch {} }
+  const yeses = (r) => r.items.filter((x) => votes[x.id] === 'yes').length
+  const say = (text) => { $('status').textContent = text }
+
+  function render() {
+    const item = all[at], { round } = item
+    $('nav').innerHTML = ROUNDS.map((r) => `
+      <button class="tab ${yeses(r) >= r.need ? 'enough' : ''}" data-go="${r.items[0].id}" aria-current="${r === round}">${esc(r.title)}<span>${yeses(r)} of ${r.need}</span></button>
+      ${r === round ? `<ul class="list">${r.items.map((x) => `<li><button class="${votes[x.id] ?? ''}" data-go="${x.id}" aria-current="${x === round.items[round.items.findIndex((y) => y.id === item.id)]}"><b>${{ yes: '✓', no: '✕' }[votes[x.id]] ?? '·'}</b>${esc(x.q)}</button></li>`).join('')}</ul>` : ''}`).join('')
+
+    const answers = [item.answer].flat()
+    const dontThink = round.id === 'dont-think'
+    $('main').innerHTML = `
+      <div class="meta">${esc(round.title)} ${round.items.findIndex((x) => x.id === item.id) + 1} of ${round.items.length}${item.recent ? '<i>About this year</i>' : ''}</div>
+      <div class="card">
+        <h2>${esc(item.q)}</h2>
+        ${item.options
+          ? `<ol class="options">${item.options.map((o, i) => `<li class="${answers.includes(o) ? 'right' : ''}"><b>${'ABCD'[i]}</b>${esc(o)}</li>`).join('')}</ol>`
+          : `<div class="answers">${answers.map((a) => `<span>${dontThink ? 'Avoid: ' : ''}${esc(a)}</span>`).join('')}</div>`}
+        <dl>${item.fact ? `<dt>Good to know</dt><dd>${esc(item.fact)}</dd>` : ''}${item.scene ? `<dt>Animation</dt><dd>${esc(item.scene)}</dd>` : ''}${item.seconds ? `<dt>Timer</dt><dd>${item.seconds} seconds</dd>` : ''}</dl>
+        <textarea id="note" aria-label="Note" placeholder="Want something changed? Write it here (optional)">${esc(notes[item.id] ?? '')}</textarea>
+      </div>
+      <div class="actions">
+        <button class="big accept" data-vote="yes" aria-pressed="${votes[item.id] === 'yes'}">Yes<kbd>Y</kbd></button>
+        <button class="big reject" data-vote="no" aria-pressed="${votes[item.id] === 'no'}">No<kbd>N</kbd></button>
+        <button class="plain" data-step="-1">Back<kbd>←</kbd></button>
+        <button class="plain" data-step="1">Skip<kbd>→</kbd></button>
+      </div>`
+    $('note').oninput = (e) => { e.target.value.trim() ? (notes[item.id] = e.target.value) : delete notes[item.id]; save() }
+    document.querySelector('.list [aria-current=true]')?.scrollIntoView({ block: 'nearest' })
+  }
+
+  function step(by) { at = Math.min(Math.max(at + by, 0), all.length - 1); render() }
+  function vote(v) {
+    votes[all[at].id] = v
+    save()
+    const left = all.filter((x) => !votes[x.id]).length
+    say(left ? `${left} left to look at. Your picks save as you go.` : 'That’s everything. Copy your picks and paste them to Claude.')
+    step(1)
+  }
+  function output() {
+    const picks = ROUNDS.map((r) => {
+      const ids = (v) => r.items.filter((x) => votes[x.id] === v).map((x) => x.id)
+      return { round: r.id, need: r.need, accepted: ids('yes'), rejected: ids('no') }
+    })
+    return 'Here are my quiz question picks:\n' + JSON.stringify({ picks, notes }, null, 1)
+  }
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('button')
+    if (b?.dataset.go) { at = all.findIndex((x) => x.id === b.dataset.go); render() }
+    if (b?.dataset.vote) vote(b.dataset.vote)
+    if (b?.dataset.step) step(+b.dataset.step)
+  })
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'TEXTAREA') { if (e.key === 'Escape') e.target.blur(); return }
+    if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return
+    const k = e.key.toLowerCase()
+    if (k === 'y') vote('yes')
+    if (k === 'n') vote('no')
+    if (k === 'arrowleft') step(-1)
+    if (k === 'arrowright') step(1)
+  })
+  $('copy').onclick = async () => {
+    const short = ROUNDS.filter((r) => yeses(r) < r.need).map((r) => r.title)
+    try { await navigator.clipboard.writeText(output()) } catch {
+      $('fallback').hidden = false; $('fallback').value = output(); $('fallback').select()
+      return say('Couldn’t copy automatically. Copy the text below instead.')
+    }
+    say('Copied. Paste it to Claude.' + (short.length ? ` Still short: ${short.join(', ')}. Claude can suggest more.` : ''))
+  }
+  $('download').onclick = () => {
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(new Blob([output()], { type: 'text/plain' }))
+    a.download = 'quiz-picks.txt'
+    a.click()
+    say('Saved quiz-picks.txt to your downloads. Tell Claude when it’s there.')
+  }
+  render()
+</script>
+</body>
+</html>

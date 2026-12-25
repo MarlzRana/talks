@@ -1,0 +1,18 @@
+.number {
+  display: inline-flex;
+  line-height: 1.15;
+}
+
+.column {
+  height: 1.15em;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+
+.strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.half { overflow: hidden; }

@@ -1,0 +1,50 @@
+.prompt {
+  position: absolute;
+  left: 7cqw;
+  top: 0;
+  bottom: 0;
+  width: 40cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: var(--font-display);
+}
+
+.prompt h1 {
+  margin-top: 0.8cqw;
+  font-size: 7cqw;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.count {
+  font-size: 2cqw;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+/* Sits over the thought bubble drawn by ThinkerScene */
+.thought {
+  position: absolute;
+  left: 53cqw;
+  top: 9cqw;
+  width: 38cqw;
+  height: 17cqw;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--night);
+}
+
+.mystery { font-size: 11cqw; line-height: 1; }
+
+.word {
+  font-size: 5cqw;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-align: center;
+  color: #c22f56;
+}

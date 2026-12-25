@@ -1,0 +1,30 @@
+.toboggan {
+  display: block;
+  height: 100%;
+  overflow: visible;
+}
+
+.rider, .scarf, .spray { transform-box: fill-box; }
+
+.rider {
+  transform-origin: 50% 100%;
+  transition: transform 0.4s;
+}
+
+.scarf {
+  transform-origin: 100% 50%;
+  animation: flutter 0.5s ease-in-out infinite alternate;
+}
+
+.spray { opacity: 0; }
+
+.toboggan[data-racing='true'] .rider { animation: brace 1.6s ease-in-out; }
+.toboggan[data-racing='true'] .spray { animation: spray 0.4s linear 4; }
+
+@keyframes flutter { from { transform: rotate(-8deg); } to { transform: rotate(10deg); } }
+@keyframes brace { 15%, 75% { transform: rotate(-14deg); } }
+@keyframes spray { from { opacity: 0.9; transform: translate(0, 0); } to { opacity: 0; transform: translate(-26px, -16px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scarf, .rider, .spray { animation: none !important; }
+}

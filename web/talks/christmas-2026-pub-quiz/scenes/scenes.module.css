@@ -1,0 +1,34 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.legA, .legB {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: gallop 0.55s ease-in-out infinite alternate;
+}
+
+.legB { animation-direction: alternate-reverse; }
+
+@keyframes gallop {
+  from { transform: rotate(-26deg); }
+  to { transform: rotate(26deg); }
+}
+
+.orbit {
+  fill: none;
+  stroke: var(--amber);
+  stroke-width: 3;
+  stroke-dasharray: 2 16;
+  stroke-linecap: round;
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legA, .legB { animation: none; }
+}
