@@ -166,3 +166,31 @@ export const introCues: Record<IntroSceneName, Cue> = {
     ;[5, 8, 10, 12].forEach((d) => bell(v, d, 2.2, 0.08))
   },
 }
+
+export const challenge: Cue = (v) => {
+  ;[0, 3, 0, 5].forEach((d, i) => pluck(v, d, 0.25 + i * 0.16, 0.13))
+  ;[5, 8, 10].forEach((d) => bell(v, d, 0.95, 0.09))
+}
+
+export const newThought: Cue = (v) => [8, 7].forEach((d, i) => musicBox(v, d, 0.2 + i * 0.12, 0.08))
+
+export const thoughtRevealed: Cue = (v) => {
+  pluck(v, 3, 0, 0.12)
+  ;[5, 8, 10].forEach((d) => bell(v, d, 0.12, 0.08))
+}
+
+export const drumroll: Cue = (v) => {
+  for (let i = 0; i < 18; i++) pluck(v, i % 2 ? -5 : -4, 0.3 + i * 0.09, 0.03 + i * 0.004)
+  pad(v, [-5, 0, 3], 0.3, 0.03, 2.5)
+}
+
+/** Third, second, then first place, each grander than the last. */
+export const podiumPlace = (step: number, teamIndex: number | null): Cue => (v) => {
+  air(v, 0, 0.5, 0.08, 500, 2200)
+  if (teamIndex !== null) teamSignature(teamIndex, 0.55)(v)
+  if (step < 3) return pad(v, [0, 3, 5], 0.6, 0.035, 2)
+  ;[0, 2, 3, 5, 7, 8, 10, 12].forEach((d, i) => musicBox(v, d, 1 + i * 0.07, 0.09))
+  ;[0, 3, 5, 7, 10].forEach((d) => bell(v, d, 1.6, 0.11))
+  jingle(v, 1.6, 10, 0.14, 0.04)
+  pad(v, [0, 3, 5, 7], 1.6, 0.04, 3.5)
+}

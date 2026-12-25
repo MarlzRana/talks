@@ -43,6 +43,7 @@ Allowed imports: `react`, `d3`, `motion/react`, `../../lib/cues`, `../../lib/use
 ## Layout, in the 1600 x 900 viewBox
 - Text covers y 120 to 400 across the middle. Bottom strip y 740 to 900 holds the options, answer and candle timer.
 - **Your main action goes in x 80 to 1520, y 420 to 725.** Keep it big: fill that band, do not float something tiny in it.
+- In the question phase a tall candle timer covers x 1460 to 1560, y 570 to 880. Keep characters and key objects left of x 1430 there.
 - Faint or fast-moving things may cross the text area, but the question must stay easy to read. Nothing solid behind the text.
 - Things entering from the sides should start beyond x -300 or 1900, since wide screens show past the edges.
 

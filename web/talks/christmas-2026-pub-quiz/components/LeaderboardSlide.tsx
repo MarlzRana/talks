@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { animate, motion } from 'motion/react'
 import * as cues from '../lib/cues'
 import { sectionPoints, standings, teamVoice, useQuiz } from '../lib/score-store'
-import { play } from '../lib/sound'
+import { useStepCue } from '../lib/useStepCue'
 import { JesterHead } from '../scenes/Jester'
 import Toboggan from '../scenes/Toboggan'
 import type { Section } from './ScoreEntrySlide'
@@ -40,12 +40,7 @@ export default function LeaderboardSlide({ sections, revealed, live }: Leaderboa
   const furthest = Math.max(...after.map((s) => s.total), 1)
   const leader = after[0]?.total ? teamVoice(after[0].team) : null
 
-  const wasRevealed = useRef(revealed)
-  useEffect(() => {
-    if (wasRevealed.current === revealed) return
-    wasRevealed.current = revealed
-    if (live && revealed) return play(cues.race(RACE_SECONDS, leader))
-  }, [revealed, live, leader])
+  useStepCue(revealed ? 1 : 0, live, () => cues.race(RACE_SECONDS, leader))
 
   const lane = Math.min(8, 40 / Math.max(state.teams.length, 1))
 

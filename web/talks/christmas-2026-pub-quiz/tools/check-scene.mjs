@@ -34,12 +34,36 @@ const fail = (text) => {
 const allowed = /^(react|d3|motion\/react|\.\.\/\.\.\/lib\/(cues|useFrame)|\.\.\/index|\.\.\/scenes\.module\.css)$/
 for (const [, from] of (intro ? '' : readFileSync(file, 'utf8')).matchAll(/from '([^']+)'/g)) if (!allowed.test(from)) fail(`import not allowed: ${from}`)
 
-const typeCheck = intro ? null : run('npx', ['tsc', '-b'], { cwd: web }).then(() => '', (e) => e.stdout).then((types) => {
+const typeCheck = () => run('npx', ['tsc', '-b'], { cwd: web }).then(() => '', (e) => e.stdout).then((types) => {
   const own = types.split('\n').filter((l) => l.includes(`questions/${id}.tsx`))
   own.length ? fail(`types:\n${own.join('\n')}`) : console.log('OK types')
 })
 
 const sleep = (seconds) => new Promise((resolve) => setTimeout(resolve, seconds * 1000))
+
+// Only two checks run at once: with more, the browsers starve each other and screenshots lag behind the clock
+const slots = '/tmp/quiz-scenes/.slots'
+mkdirSync(slots, { recursive: true })
+async function takeSlot() {
+  for (;;) {
+    for (const n of [1, 2]) {
+      const slot = path.join(slots, String(n))
+      try {
+        writeFileSync(slot, String(process.pid), { flag: 'wx' })
+        process.on('exit', () => rmSync(slot, { force: true }))
+        return
+      } catch {
+        try {
+          process.kill(Number(readFileSync(slot, 'utf8')), 0)
+        } catch (e) {
+          if (e.code === 'ESRCH') rmSync(slot, { force: true })
+        }
+      }
+    }
+    await sleep(0.5)
+  }
+}
+for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => process.exit(1))
 
 // Real time, and one Chrome per slide: animations stand still under its fast-forwarded clock and in background tabs
 async function withPage(query, selector, use) {
@@ -102,10 +126,11 @@ const checkSlide = (name, query, times) => withPage(query, 'h1', async (tab) => 
   if (tab.errors.length) fail(`${name} errors:\n${[...new Set(tab.errors)].slice(0, 4).join('\n').slice(0, 1500)}`)
 })
 
+await takeSlot()
 if (intro) await checkSlide('intro', `intro=${intro}`, [1.2, 5])
 else {
   await Promise.all([
-    typeCheck,
+    typeCheck(),
     withPage(`id=${id}&audio`, '#audio', async (tab) => {
       const sound = (await tab.evaluate(`document.querySelector('#audio')?.textContent`)) ?? 'SOUND ERROR nothing measured'
       sound.includes('ERROR') ? fail(sound) : console.log(sound)
